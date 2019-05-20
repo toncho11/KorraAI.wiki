@@ -9,6 +9,12 @@ It the user responded that he is sad or he likes jokes, or he wants more jokes t
 *  How time affects the distribution  
 If the user works we can encode that during work hours (remember the bot is always on and available) there are less movie suggestions and after work we can increase the probability of suggesting a movie to watch. 
 
+Probabilistic variables give us a structure. We encode them in a Bayesian network in order to make an inference. The advantage is that we can perform inference in several directions, which gives us a rather compact model and with using probabilistic programming is easy to encode. Inference can performed automatically which reduces the burden of using the model. Inference over a small Bayesian network can be exact and in this case we are not concerned by the advantages and disadvantages of different inference methods that are available in the underlying probabilistic framework which in general is a must know when using probabilistic programming.
+
+Sometimes though is is not easy to construct a Bayesian network that corresponds to concepts in life. Often it is difficult to say a single concept by how many other concepts it depends. What is the direction of causality? A causes B or the other way around.  
+
+***
+
 Interactions initiated by the user are currently not supported. This sounds unnatural, but it is not uncommon. Imagine a sales agent. The objective of the sales agent is to guide the conversation until reaching an objective by performing a series interactions in order to apply its sales strategy. Also the main problem is the vast number of interactions (mainly questions and reflections) that the user can perform. These first must be correctly translated from voice to text and then NLP(Natural Language Processing) and Semantic Annotation must be applied. The result next could be linked with current model: saying something more positive or more negative, etc. 
 
 If we simplify (as we often do) interactions in the direction user -> bot can be of two categories:
