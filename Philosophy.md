@@ -17,4 +17,4 @@ If we simplify (as we often do) interactions in the direction user -> bot can be
 2.  general questions related to universal facts
 3.  more complicated questions about life
 
-1. has to be encoded by KorraAI, for 2. and 3. we could ask google and see if there is a ready response in the beginning of the search page or another dedicated service. [Quora](Quora.com) is also a good example as it tries to be a universal forum and might at some point contain the response of every possible general question.
+1. has to be encoded by KorraAI, for 2. and 3. we could ask google and see if there is a ready response in the beginning of the search page or another dedicated service. [Quora](http://www.quora.com) is also a good example as it tries to be a universal forum and might at some point contain the response of every possible general question. Example: "What is an odd conversation you’ve had with your child about a video game?". 
