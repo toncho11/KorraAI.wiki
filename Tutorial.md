@@ -34,8 +34,7 @@ Next you can modify the probabilities of each category:
           ChangeVisualAppearance  1.59% #
            ExpressingMentalState  1.59% #
 
-The above shows that in this model we favor suggestions and asking the user questions such as: age, name, location, etc using the "AskPureFactQuestionAboutUser".
-
+The above shows that in this model we favor 'MakeSuggestion' and 'AskPureFactQuestionAboutUser' with the later asking the user questions such as: age, name, location, etc.
 The suggestions category has subcategories:
 
                TellJoke  44.7% ############################################
