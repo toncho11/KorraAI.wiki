@@ -11,7 +11,7 @@ If the user works we can encode that during work hours (remember the bot is alwa
 
 Probabilistic variables give us a structure. We encode them in a Bayesian network in order to make an inference. The advantage is that we can perform inference in several directions, which gives us a rather compact model and with using probabilistic programming is easy to encode them. Inference can be performed automatically which reduces the burden of using the model. Inference over a small Bayesian network can be exact and in this case we are not concerned by the advantages and disadvantages of different inference methods that are available in the underlying probabilistic framework which in general is a must know when using probabilistic programming.
 
-Sometimes though is is not easy to construct a Bayesian network that corresponds to concepts in life. Often it is difficult to say a single concept by how many other concepts it depends. What is the direction of causality? A causes B or the other way around.  
+Sometimes though is is not easy to construct a Bayesian network that corresponds to concepts in life. Often it is difficult to say for single concept by how many other concepts it depends. What is the direction of causality? A causes B or B causes A.  
 
 ***
 
