@@ -1,4 +1,6 @@
-This page discuss the architecture used in KorraAI. We can have many architecture that emulate human behavior. KorraAI focuses on the idea that human behavior is compromised of interactions and we are building a distribution over these interactions. It is important to note that these interactions are in the direction bot -> user.  We do not what will be the next interaction, we just increase the probability if certain categories of interactions. Also the bot assumes that it is always on. It means that things can change over time, it is not an app that you start from time to time. The distribution is controlled by the following factors: 
+This page discuss the architecture used in KorraAI. We can have many architecture that emulate human behavior. KorraAI focuses on the idea that human behavior is compromised of interactions and we are building a distribution over these interactions. It is important to note that these interactions are in the direction bot -> user.  We do not know what will be the next interaction, we just increase the probability of certain categories of interactions. Also the bot assumes that it is always on. This means that things can change over time, the bot has knowledge of current time and time elapsed (since it has been started).
+
+The main interactions distribution is controlled by the following factors: 
 
 *  How the character (the model) has been encoded in the beginning  
 For example we can easily encode that the bot says a lot of jokes by default.
