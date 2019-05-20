@@ -12,7 +12,7 @@ In KorraAI these are 5 things to create or modify:
 
 * Encode changes of behavior based on the user's responses or the time that has passed
 
-It is recommended to start with the model already provided called Joi. If you want just have a feel of how it works you can modify the existing phrases or add phrases to the existing categories. For example you can add sport recommendations in the category "Suggestions" - > "SuggestGoToGym". 
+It is recommended to start with the model already provided called Joi. If you just want to have a feel of how it works you can modify the existing phrases or add phrases to the existing categories. Phrases are the sentences the bot will use and they are also generalized as "items", where an item can be non-verbal interaction. For example you can add sport recommendations (items) in the category "Suggestions" - > "SuggestGoToGym". 
 
 Next you can modify the probabilities of each category:
 
