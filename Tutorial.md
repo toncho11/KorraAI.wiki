@@ -2,17 +2,19 @@ In KorraAI you create a "model" that incorporates everything the bot can do. Thi
 
 In KorraAI these are 5 things to create or modify:
 
-* Choose categories of interactions
+1. Choose categories of interactions
 
-* For each category provide items
+2. For each category provide items
 
-* Adjust cognitive distributions provided by KorraAI
+3. Build a probabilistic distribution over the categories
 
-* Choose probabilistic variables that correspond to concepts from your domain and set dependencies (also called causality) between them
+4. Adjust cognitive distributions provided by KorraAI
 
-* Encode changes of behavior based on the user's responses or the time that has passed
+5. Choose probabilistic variables that correspond to concepts from your domain and set dependencies (also called causality) between them
 
-It is recommended to start with the model already provided called Joi. If you just want to have a feel of how it works you can modify the existing phrases or add phrases to the existing categories. Phrases are the sentences the bot will use and they are also generalized as "items", where an item can be non-verbal interaction. For example you can add sport recommendations (items) in the category "Suggestions" - > "SuggestGoToGym". 
+6. Encode changes of behavior based on the user's responses or the time that has passed
+
+It is recommended to start with the model already provided called Joi. If you just want to have a feel of how it works you can modify the existing phrases or add phrases to the existing categories. Phrases are the sentences the bot will use and they are also generalized as "items", where an item can be non-verbal interaction. For example you can add sport recommendations (items) in the category "Suggestions" - > "SuggestGoToGym". The following applies to 1,2 and 3.
 
 Next you can modify the probabilities of each category:
 
