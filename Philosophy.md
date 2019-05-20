@@ -9,12 +9,12 @@ It the user responded that he is sad or he likes jokes, or he wants more jokes t
 *  How time affects the distribution  
 If the user works we can encode that during work hours (remember the bot is always on and available) there are less movie suggestions and after work we can increase the probability of suggesting a movie to watch. 
 
-Interactions initiated by the user are currently not supported. This sounds unnatural, but it is not uncommon. Imagine a sales agent. The objective of the sales agent is to guide the conversation until reaching an objective by performing a series interactions in order to apply its sales strategy. Also the main problem is the vast number of interactions (mainly questions and reflections) that user can perform. These add first must be correctly translated from voice to text and then NLP(Natural Language Processing) and semantic annotation must be applied. The result next could be linked with current model: saying something more positive or more negative, etc. 
+Interactions initiated by the user are currently not supported. This sounds unnatural, but it is not uncommon. Imagine a sales agent. The objective of the sales agent is to guide the conversation until reaching an objective by performing a series interactions in order to apply its sales strategy. Also the main problem is the vast number of interactions (mainly questions and reflections) that the user can perform. These first must be correctly translated from voice to text and then NLP(Natural Language Processing) and Semantic Annotation must be applied. The result next could be linked with current model: saying something more positive or more negative, etc. 
 
 If we simplify (as we often do) interactions in the direction user -> bot can be of two categories:
 
-1.  personal, related to the bot
-2.  general questions related to universal facts
-3.  more complicated questions about life
+1.  personal, related to the bot (How are you today? Are you OK?)
+2.  general questions related to universal facts (How fat is the moon?)
+3.  more complicated questions about life (Should I buy less toys to my children?)
 
-1. has to be encoded by KorraAI, for 2. and 3. we could ask google and see if there is a ready response in the beginning of the search page or another dedicated service. [Quora](http://www.quora.com) is also a good example as it tries to be a universal forum and might at some point contain the response of every possible general question. Example: "What is an odd conversation you’ve had with your child about a video game?". 
+1. has to be encoded by KorraAI, for 2. and 3. we could ask google and see if there is a ready response in the beginning of the search page or use another dedicated service. [Quora](http://www.quora.com) is an example of such service as it tries to be a universal forum and might at some point contain the response of every possible general question. Example: "What is an odd conversation you’ve had with your child about a video game?". 
