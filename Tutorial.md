@@ -16,7 +16,8 @@ In KorraAI these are 5 things to create or modify:
 
 It is recommended to start with the model already provided called Joi. If you just want to have a feel of how it works you can modify the existing phrases or add phrases to the existing categories. Phrases are the sentences the bot will use and they are also generalized as "items", where an item can be non-verbal interaction. For example you can add sport recommendations (items) in the category "Suggestions" - > "SuggestGoToGym". The following applies to 1,2 and 3.
 
-Categories are:
+Currently encoded categories:
+
                   MakeSuggestion  Say a joke, suggest a movie to watch, play a song
          AskUncertanFactQuestion  Ex. "Are you tired?" , how much tired can vary
     AskPureFactQuestionAboutUser  Ex. "How old are you?", an exact fact about the user
