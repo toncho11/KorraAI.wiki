@@ -1,6 +1,6 @@
-The architecture used in KorraAI focuses on specific aspects of a ECA and ignores others. 
+In KorraAI you create a "model" that incorporates everything the bot can do. This includes the phrases the bot will use, when the phrases will be used, after what time or due to what circumstances the behavior will change. 
 
-When encoding a behavior of your bot in KorraAI you can work the following:
+In KorraAI these are 5 things to create or modify:
 
 * Choose categories of interactions
 
@@ -12,6 +12,27 @@ When encoding a behavior of your bot in KorraAI you can work the following:
 
 * Encode changes of behavior based on the user's responses or the time that has passed
 
+It is recommended to start with the model already provided called Joi. If you want just have a feel of how it works you can modify the existing phrases or add phrases to the existing categories. For example you can add sport recommendations in the category "Suggestions" - > "SuggestGoToGym". 
 
+Next you can modify the probabilities of each category:
+
+>                  MakeSuggestion  50.3%  
+>         AskUncertanFactQuestion  1.06%  
+>    AskPureFactQuestionAboutUser  45.5%  
+>       SharePureFactInfoAboutBot     0%  
+>          ChangeVisualAppearance  1.59%  
+>           ExpressingMentalState  1.59%  
+
+The above shows that in this model we favor suggestions and asking the user questions such as: age, name, location, etc using the "AskPureFactQuestionAboutUser".
+
+The suggestions category has subcategories:
+
+>              TellJoke  44.7%   
+>   SuggestListenToSong  32.6%   
+>                 GoOut   4.1%   
+>   SuggestToWatchMovie  9.31%   
+>        SuggestGoToGym  9.31%   
+
+From each category we sample "interactions". Interactions are pre-sampled, although we could sample just one before using it. We encoded a distribution, so it should matter if we sampled 100, 1000 or 1, we should get the same proportions in the end. Pre-sampling also helps to verify that we really got the distribution we wanted and that can be verified even at run-time. Pre-sampling also helps with debugging. The final result is a list of interactions ready to executed in the conversation with the user. 
 
  
