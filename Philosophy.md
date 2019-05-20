@@ -13,8 +13,8 @@ Interactions initiated by the user are currently not supported. This sounds unna
 
 If we simplify (as we often do) interactions in the direction user -> bot can be of two categories:
 
-1.  personal, related to the bot (How are you today? Are you OK?)
-2.  general questions related to universal facts (How fat is the moon?)
-3.  more complicated questions about life (Should I buy less toys to my children?)
+1)  personal, related to the bot (How are you today? Are you OK?)
+2)  general questions related to universal facts (How fat is the moon?)
+3)  more complicated questions about life (Should I buy less toys to my children?)
 
-1. has to be encoded by KorraAI, for 2. and 3. we could ask google and see if there is a ready response in the beginning of the search page or use another dedicated service. [Quora](http://www.quora.com) is an example of such service as it tries to be a universal forum and might at some point contain the response of every possible general question. Example: "What is an odd conversation you’ve had with your child about a video game?". 
+1) has to be encoded by KorraAI, for 2) and 3) we could ask google and see if there is a ready response in the beginning of the search page or use another dedicated service. In case of 3) [Quora](http://www.quora.com) is an example of such service as it tries to be a universal forum and might at some point contain the response of every possible general question. Example: "What is an odd conversation you’ve had with your child about a video game?". 
