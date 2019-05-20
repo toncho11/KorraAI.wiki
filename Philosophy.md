@@ -1,4 +1,4 @@
-This page discuss the architecture used in KorraAI. We can have many architecture that emulate human behavior. KorraAI focuses on the idea that human behavior is compromised of interactions and we are building a distribution over these interactions. We do not what will be the next interaction, we just increase the probability if certain categories of interactions. Also the bot assumes that it is always on. It means that things can change over time, it is not an app that you start from time to time. The distribution is controlled by the following factors: 
+This page discuss the architecture used in KorraAI. We can have many architecture that emulate human behavior. KorraAI focuses on the idea that human behavior is compromised of interactions and we are building a distribution over these interactions. It is important to note that these interactions are in the direction bot -> user.  We do not what will be the next interaction, we just increase the probability if certain categories of interactions. Also the bot assumes that it is always on. It means that things can change over time, it is not an app that you start from time to time. The distribution is controlled by the following factors: 
 
 *  How the character (the model) has been encoded in the beginning
 For example we can easily encode that the bot says a lot of jokes by default.
@@ -8,3 +8,13 @@ It the user responded that he is sad or he likes jokes, or he wants more jokes t
 
 *  How time affects the distribution
 If the user works we can encode that during work hours (remember the bot is always on and available) there are less movie suggestions and after work we can increase the probability of suggesting a movie to watch. 
+
+Interactions initiated by the user are currently not supported. This sounds unnatural, but it is not uncommon. Imagine a sales agent. The objective of the sales agent is to guide the conversation until reaching an objective by performing a series interactions in order to apply its sales strategy. The problem comes from the vast number of interactions (mainly questions and reflections) that user can perform. These add first must be correctly translated from voice to text and then NLP(Natural Language Processing) and semantic annotation must be applied. The result next could be linked with current model: saying something more positive or more negative, etc. 
+
+If we simplify (as we often do) interactions in the direction user -> bot can be of two categories:
+
+1.  personal, related to the bot
+2.  general questions related to universal facts
+3.  more complicated questions about life
+
+1. has to be encoded by KorraAI, for 2. and 3. we could ask google and see if there is a ready response in the beginning of the search page or another dedicated service. [Quora](Quora.com) is also a good example as it tries to be a universal forum and might at some point contain the response of every possible general question.
