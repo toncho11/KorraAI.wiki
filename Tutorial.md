@@ -35,7 +35,7 @@ Next you can modify the probabilities of each category:
            ExpressingMentalState  1.59% #
 
 The above shows that in this model we favor 'MakeSuggestion' and 'AskPureFactQuestionAboutUser' with the later asking the user questions such as: age, name, location, etc.
-The suggestions category has subcategories:
+The 'MakeSuggestion' category has subcategories:
 
                TellJoke  44.7% ############################################
     SuggestListenToSong  32.6% ################################
