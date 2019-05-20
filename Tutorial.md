@@ -16,23 +16,34 @@ It is recommended to start with the model already provided called Joi. If you wa
 
 Next you can modify the probabilities of each category:
 
->                  MakeSuggestion  50.3%  
->         AskUncertanFactQuestion  1.06%  
->    AskPureFactQuestionAboutUser  45.5%  
->       SharePureFactInfoAboutBot     0%  
->          ChangeVisualAppearance  1.59%  
->           ExpressingMentalState  1.59%  
+                  MakeSuggestion  50.3% ##################################################
+         AskUncertanFactQuestion  1.06% #
+    AskPureFactQuestionAboutUser  45.5% #############################################
+       SharePureFactInfoAboutBot     0% 
+          ChangeVisualAppearance  1.59% #
+           ExpressingMentalState  1.59% #
 
 The above shows that in this model we favor suggestions and asking the user questions such as: age, name, location, etc using the "AskPureFactQuestionAboutUser".
 
 The suggestions category has subcategories:
 
->              TellJoke  44.7%   
->   SuggestListenToSong  32.6%   
->                 GoOut   4.1%   
->   SuggestToWatchMovie  9.31%   
->        SuggestGoToGym  9.31%   
+               TellJoke  44.7% ############################################
+    SuggestListenToSong  32.6% ################################
+                  GoOut   4.1% ####
+    SuggestToWatchMovie  9.31% #########
+         SuggestGoToGym  9.31% #########  
 
-From each category we sample "interactions". Interactions are pre-sampled, although we could sample just one before using it. We encoded a distribution, so it should matter if we sampled 100, 1000 or 1, we should get the same proportions in the end. Pre-sampling also helps to verify that we really got the distribution we wanted and that can be verified even at run-time. Pre-sampling also helps with debugging. The final result is a list of interactions ready to executed in the conversation with the user. 
+From each category we sample "interactions". Interactions are pre-sampled, although we could sample just one before using it. We encoded a distribution, so it should matter if we sampled 100, 1000 or 1, we should get the same proportions in the end. Pre-sampling also helps to verify that we really got the distribution we wanted and that can be verified even at run-time. Pre-sampling also helps with debugging. The final result is a list of interactions ready to executed in the conversation with the user. The CompanionLog.txt contains all this information. Also a statistics is added saying how many items were assigned to each cateogory:
 
- 
+    |SuggestGoToGym: 8
+    |AskPureFactQuestionAboutUser: 0
+    |SuggestListenToSong: 37
+    |ExpressingMentalState: 3
+    |TellJoke_missing: 33
+    |**SuggestToWatchMovie_missing: 4**
+    |AskUncertanFactQuestion: 2
+    |ChangeVisualAppearance: 1
+    |GoOut: 2
+    |**SuggestGoToGym_missing: 2**
+
+If we sample for too many items then there might not be enough. These are showed as "Category__missing". This is a problem, but not in the case where we know that will re-sample again soon with a change in the probabilities that will result in no missing items.  
