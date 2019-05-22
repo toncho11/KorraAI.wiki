@@ -87,7 +87,7 @@ Although the Normal distribution (as well Uniform) is continuous, but there are 
 
 ## Choose probabilistic variables and links between them
 
-Please check the Examples page.
+Please check the [Examples](Examples)page.
 
 ## Encode changes of behavior based on the user's responses or the time that has passed
 
