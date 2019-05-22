@@ -62,12 +62,33 @@ If we sample for too many items then there might not be enough. These are showed
 
 ## Adjust cognitive distributions provided by KorraAI
 
-bhfghfghfg
+The KorraAI bot framework gives control over events related to the appearance of the bot as well as certain timings events. The following are currently supplied to the bot designer.
+
+    // Returns the pause (time interval) between two interactions (of any type)
+    // Example: Normal distribution (4.7, 1)
+    float GetNextInteactionPause();
+
+    // Returns the pause (time interval) between two smiles
+    // Example: Normal distribution (12, 3)
+    float NextSmilePauseTime();
+
+    // Returns how much time the eyes will stay focused on the camera after started talking
+    // Example: Normal distribution (7, 1.2)
+    float NextTimeDurationEyesStayFocusedOnCameraAfterStartedTalking();
+
+    // After what amount of time the bot will stop waiting for a response from the user
+    // Example: Normal distribution (25, 4)
+    float NextQuestionTimeout();
+
+    // Returns the next clothing outfit following a distribution or specific logic
+    int GetNextOutfit(int[] activeOutfitsIndexes, int lastOutfitUsed);
+
+Although the Normal distribution (as well Uniform) is continuous, but there are ways to sample (or rather generate) a discrete value from it. Another aspect is that the theory of probability distribution works only when we are using a rather large amount of samples. If we have a low amount of items and a low number of samples we might want to put an extra effort in order to achieve a desired cognitive effect. 
 
 ## Choose probabilistic variables and links between them
 
-Most are shown in Examples.
+Please check the Examples page.
 
 ## Encode changes of behavior based on the user's responses or the time that has passed
 
-Example is ...
+TODO
