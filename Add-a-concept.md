@@ -10,7 +10,7 @@ The items ca be:
     * Other
   * Uncertain fact
 
-Non-facts are simple and they contain a single interaction. They are used for example for the Movie suggestions, Music playback, Sports suggestions, etc. They contain usually contain a text to say or network link.
+Non-facts are simple and they are used for example for the Movie suggestions, Music playback, Sports suggestions, etc. They usually contain a text to say or network link.
 
 Facts are much more complicated. Pure facts contain information that is exact such as: yes/no response, location, age, height, etc. Uncertain facts represents concepts from life that can be true to a certain degree. Examples are: being happy, being tired, etc. Usually this is specified as probability in the range [0..1]. Uncertain items are linked to a probabilistic variable and each time the user answers a question the probabilistic variable is updated. Then the same variable is used to generate samples from a specific category (ex. movie suggestions) and directly affects the overall behavior of the bot. Once a probabilistic variable is updated, a flag is set that requests a re-sampling of the main distribution. For example after the user's response, the bot starts to make more movie suggestions. 
 
