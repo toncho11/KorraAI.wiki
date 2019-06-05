@@ -1,4 +1,6 @@
-The interactions of the bot with user are added as "items". An item can be a question, a statement, a joke, a move proposal, etc. The items ca be:
+The interactions of the bot with user are added as "items". An item can be a question, a statement, a joke, a movie proposal, etc. There are items for each category and we have a distribution over these categories. Once a category is selected, then an item has also to be selected from this category.  
+
+The items ca be:
 
 * Non-facts
 * Facts
