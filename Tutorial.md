@@ -102,7 +102,7 @@ See if a pure fact or uncertain fact has been updated by response from the user
 
 Both of the above conditions can update probabilistic variables. When time based we can for example change the bot form being 0.7 happy to 0.3 happy and make him/her sad (where 0.7 is the parameter of the Bernulli distribution).
 
-See the example below where if the user responded that he does not do sport, we increase the rate at which we suggest him to do more sport.
+See the example below where if the user responded that he does not do sport, we increase the rate at which we suggest him to do more sport (from 0.10 to 0.15).
 
 ```C#
 if (factSport.IsAnswered && context.Phrases.IsNo(factSport.Value))
