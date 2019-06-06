@@ -5,8 +5,8 @@ Please refer to the list on the right to access individual pages.
 
 In order to start coding for KorraAI you need to go through pages:
 
-*  [Add a concept](Add-a-concept)
 *  [Tutorial](Tutorial)
+*  [Add a concept](Add-a-concept)
 *  [Probabilistic Examples](Probabilistic-Examples)
 
 And also:
