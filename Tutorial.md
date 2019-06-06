@@ -91,4 +91,16 @@ Please check the [Probabilistic Examples](Probabilistic-Examples) page.
 
 ## Encode changes of behavior based on the user's responses or the time that has passed
 
-TODO
+The method UpdateModel() is called frequently. This method allows a bot designer to:
+
+*  Check the time elapsed since the bot has been activated or the time of the day has changed (time for lunch, sleep, go to work)
+*  See if a pure fact or uncertain fact has been updated by response from the user. Then by checking other pure facts as well we can add a logic that updates certain probabilistic variables. See the example below where if the user responded that he does not do sport, we increase the rate at which we suggest him to do more sport.
+
+```C#
+if (factSport.IsAnswered && context.Phrases.IsNo(factSport.Value))
+                {
+                    ProbVariables.Bot.SuggestGoToGym = BernoulliF(Prob(0.15));
+                    requestRegeneration = true;
+                }
+```
+In the end we decide whether the behavior of the bot should be affected by setting the variable 'requestRegeneration' to true. This triggers a re-sampling and thus increases (or decreases) the number of sport suggestions the user will encounter for a fixed amount of time. For example instead of 3 sports suggestions per hour, he will get 5.
