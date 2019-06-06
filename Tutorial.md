@@ -93,10 +93,10 @@ Please check the [Probabilistic Examples](Probabilistic-Examples) page.
 
 The method UpdateModel() is called frequently. This method allows a bot designer to:
 
-*  Time based 
+*  **If time based**
 
 Check the time elapsed since the bot has been activated or if the time of the day has changed (time for lunch, sleep, go to work)
-*  Response based
+*  **If response based**
 
 See if a pure fact or uncertain fact has been updated by response from the user
 
