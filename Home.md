@@ -10,5 +10,5 @@ In order to start coding for KorraAI you need to go through pages:
 *  [Probabilistic Examples](Probabilistic-Examples)
 
 And also:
-[Building a response](Building-a-response)
-[Distribution inside a category](Distribution-inside-a-category)
+*  [Building a response](Building-a-response)
+*  [Distribution inside a category](Distribution-inside-a-category)
