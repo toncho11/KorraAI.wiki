@@ -1,4 +1,4 @@
-## GetChance function
+### GetChance function
 
 The GetChance() function applies the uniform distribution on a array of strings and it either returns one uniformly selected or it uses a parameter as in GetChance(3) which says that it should return **true** with 33% probability. Setting 2 gives 50% and 4 equals to 25%. GetChance() allows us to easily make a text has the same meaning or objective, but does not sound exactly the same every time the bot says it.
 
