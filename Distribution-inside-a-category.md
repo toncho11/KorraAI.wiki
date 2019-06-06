@@ -6,7 +6,7 @@ Here are some possibilities:
 
 We can simply call the Random class in C#, which by default follows the Uniform distribution
 
- * **Purefacts about user**
+ * **Devising in groups with different probability**
 
 Here we separate the the items in 3 groups. Below we implement the logic that people first need to know the name of the person they are meeting. Next are age and sex. We boost groups 1,2,3 in decreasing order, but that does not mean it is impossible to have items from group 3 or items not included in these groups. We can but with lower probability.
 
