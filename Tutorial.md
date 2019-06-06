@@ -93,8 +93,14 @@ Please check the [Probabilistic Examples](Probabilistic-Examples) page.
 
 The method UpdateModel() is called frequently. This method allows a bot designer to:
 
-*  Check the time elapsed since the bot has been activated or the time of the day has changed (time for lunch, sleep, go to work)
-*  See if a pure fact or uncertain fact has been updated by response from the user. Then by checking other pure facts as well we can add a logic that updates certain probabilistic variables. See the example below where if the user responded that he does not do sport, we increase the rate at which we suggest him to do more sport.
+*  Time based 
+
+Check the time elapsed since the bot has been activated or if the time of the day has changed (time for lunch, sleep, go to work)
+*  Response based
+
+See if a pure fact or uncertain fact has been updated by response from the user
+
+Both of the above conditions can update probabilistic variables. See the example below where if the user responded that he does not do sport, we increase the rate at which we suggest him to do more sport.
 
 ```C#
 if (factSport.IsAnswered && context.Phrases.IsNo(factSport.Value))
