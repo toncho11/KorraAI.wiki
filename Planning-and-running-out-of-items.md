@@ -1,4 +1,4 @@
-It is normal to run out of items for a certain category. This usually happens while planning. Planning is the act of sampling from the main distribution in advance and creating a list of actions to execute. So if we run out of items for certain action, we need to compensate for that. The method 'AdjustProbVariablesDuringPlanning' is executed during planning and allows the bot designer to compensate or rather adjust for that. An example is given below. 
+It is normal to run out of items for a certain category. This usually happens while planning. Planning is the act of sampling from the main distribution in advance and creating a list of actions to execute. The method 'AdjustProbVariablesDuringPlanning' is executed during planning and allows the bot designer to compensate or rather adjust for that. An example is given below:
 
 ```C#
 public bool AdjustProbVariablesDuringPlanning()
