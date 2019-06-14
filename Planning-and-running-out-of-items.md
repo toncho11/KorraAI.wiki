@@ -14,7 +14,8 @@ public bool AdjustProbVariablesDuringPlanning()
                 ProbVariables.Bot.PrSharePureFactInfoAboutBot[(int)PV.Current] = Prob(0);
                 SharedHelper.LogWarning("Disabled all pure facts about bot, because there were no items.");
 
-                if (ProbVariables.Bot.PrAskPureFactQuestionAboutUser[(int)PV.Current].Value > 0) //we re-inforce AboutUser so that it is stronger than Suggestion action
+                //we re-inforce AboutUser so that it is stronger than Suggestion action
+                if (ProbVariables.Bot.PrAskPureFactQuestionAboutUser[(int)PV.Current].Value > 0) 
                     ProbVariables.Bot.PrAskPureFactQuestionAboutUser[(int)PV.Current] = ProbVariables.Bot.PrAskPureFactQuestionAboutUser[(int)PV.Increased]; 
 
                 regenerate = true;
