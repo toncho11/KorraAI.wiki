@@ -11,5 +11,5 @@ In order to start coding for KorraAI you need to go through pages:
 
 And also:
 *  [Building a response](Building-a-response)
-*  [Distribution inside a category](Distribution-inside-a-category)
+*  [Distribution over the items inside a category](Distribution-inside-a-category)
 *  [Adjust when a category runs out of items](Planning-and-running-out-of-items)
