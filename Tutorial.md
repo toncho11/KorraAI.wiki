@@ -20,9 +20,9 @@ It is recommended to start with the model already provided called Joi. If you ju
 
 ## 1. Create a new model
 
+KorraAIModel is a C# class that allows you to bring together everything that defines bot your building. All the parameters, distributions, items are accessible from this class. An exception is the list of random variables.
 
-
-## 1. Categories, Items and Main Interaction Distribution
+## 2. Categories, Items and Main Interaction Distribution
 
 Currently encoded categories:
 
@@ -66,7 +66,7 @@ From each category we sample "interactions". Interactions are pre-sampled, altho
 
 If we sample for too many items then there might not be enough. These are showed as "Category__missing". This is a problem, but not in the case where we know that will re-sample again soon with a change in the probabilities that will result in no missing items.  
 
-## 2. Adjust cognitive distributions provided by KorraAI
+## 4. Adjust cognitive distributions provided by KorraAI
 
 The KorraAI bot framework gives control over events related to the appearance of the bot as well as certain timings events. The following are currently supplied to the bot designer.
 
