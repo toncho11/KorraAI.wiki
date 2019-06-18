@@ -2,7 +2,7 @@ In KorraAI you create a "model" that incorporates everything the bot can do. Thi
 
 In KorraAI these are 7 things to create or modify:
 
-1) Create a new model using the [KorraAIModel class](KorraAIModel-class)
+1) Create a new model using the [KorraAIModel class](KorraAIModel-class) (or re-use an existing one)
 
 2) Choose categories of interactions
 
@@ -16,11 +16,11 @@ In KorraAI these are 7 things to create or modify:
 
 7) Encode changes of behavior based on the user's responses or the time that has passed
 
-It is recommended to start with the model already provided called Joi. If you just want to have a feel of how it works you can modify the existing phrases or add phrases to the existing categories. Phrases are the sentences the bot will use and they are also generalized as "items", where an item can be non-verbal interaction. For example you can add sport recommendations (items) in the category "Suggestions" - > "SuggestGoToGym". 
+It is recommended to start with the model already provided called Joi. If you just want to have a feel of how it works you can modify the existing phrases or add phrases to the existing categories. Phrases are the sentences the bot will use and they are also generalized as "items", where an item can be non-verbal interaction. For example you can add more sport recommendations (items) in the category "Suggestions" - > "SuggestGoToGym". 
 
 ## 1. Create a new model
 
-[KorraAIModel class](KorraAIModel-class) is a C# class that allows you to bring together everything that defines your bot. This is your starting point that will guide you. All the parameters, distributions and items are accessible from this class. An exception is the list of random variables, which accessible by the ProbVariables class. 
+[KorraAIModel class](KorraAIModel-class) is a C# class that allows you to bring together everything that defines your bot. The model Joi uses this class (actually an interface). This is your starting point that will guide you. All the parameters, distributions and items are accessible from this class. An exception is the list of random variables, which accessible by the ProbVariables class. 
 
 ## 2,3,4. Categories, Items and Main Interaction Distribution
 
@@ -68,7 +68,7 @@ If we sample for too many items then there might not be enough. These are showed
 
 ## 5. Choose probabilistic variables and links between them
 
-Please check the [Probabilistic Examples](Probabilistic-Examples) page.
+Please check the [Probabilistic Examples](Probabilistic-Examples) page. Probabilstic modelling can be a hard task, so you can skip it for now until you feel comfortable with it. 
 
 ## 6. Adjust cognitive distributions provided by KorraAI
 
