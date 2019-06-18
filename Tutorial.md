@@ -20,7 +20,7 @@ It is recommended to start with the model already provided called Joi. If you ju
 
 ## 1. Create a new model
 
-[KorraAIModel class](KorraAIModel-class) is a C# class that allows you to bring together everything that defines bot your building. All the parameters, distributions, items are accessible from this class. An exception is the list of random variables.
+[KorraAIModel class](KorraAIModel-class) is a C# class that allows you to bring together everything that defines your bot. This is your starting point that will guide you. All the parameters, distributions and items are accessible from this class. An exception is the list of random variables, which accessible by the ProbVariables class. 
 
 ## 2,3,4. Categories, Items and Main Interaction Distribution
 
