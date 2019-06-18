@@ -1,22 +1,28 @@
 In KorraAI you create a "model" that incorporates everything the bot can do. This includes the phrases the bot will use, when the phrases will be used, after what time or due to what circumstances the behavior will change. 
 
-In KorraAI these are 5 things to create or modify:
+In KorraAI these are 7 things to create or modify:
 
-1) Choose categories of interactions
+1) Create a new model using the [KorraAIModel class](KorraAIModel-class)
 
-2) For each category provide items
+2) Choose categories of interactions
 
-3) Build a probabilistic distribution over the categories
+3) For each category provide items
 
-4) Adjust cognitive distributions provided by KorraAI
+4) Build a probabilistic distribution over the categories
 
 5) Choose probabilistic variables that correspond to concepts from your domain and set dependencies (also called causality) between them
 
-6) Encode changes of behavior based on the user's responses or the time that has passed
+6) Adjust cognitive distributions
+
+7) Encode changes of behavior based on the user's responses or the time that has passed
 
 It is recommended to start with the model already provided called Joi. If you just want to have a feel of how it works you can modify the existing phrases or add phrases to the existing categories. Phrases are the sentences the bot will use and they are also generalized as "items", where an item can be non-verbal interaction. For example you can add sport recommendations (items) in the category "Suggestions" - > "SuggestGoToGym". 
 
-## Categories, Items and Main Interaction Distribution
+## 1. Create a new model
+
+
+
+## 1. Categories, Items and Main Interaction Distribution
 
 Currently encoded categories:
 
@@ -60,7 +66,7 @@ From each category we sample "interactions". Interactions are pre-sampled, altho
 
 If we sample for too many items then there might not be enough. These are showed as "Category__missing". This is a problem, but not in the case where we know that will re-sample again soon with a change in the probabilities that will result in no missing items.  
 
-## Adjust cognitive distributions provided by KorraAI
+## 2. Adjust cognitive distributions provided by KorraAI
 
 The KorraAI bot framework gives control over events related to the appearance of the bot as well as certain timings events. The following are currently supplied to the bot designer.
 
@@ -85,11 +91,11 @@ The KorraAI bot framework gives control over events related to the appearance of
 
 Although the Normal distribution (as well Uniform) is continuous, but there are ways to sample (or rather generate) a discrete value from it. Another aspect is that the theory of probability distribution works only when we are using a rather large amount of samples. If we have a low amount of items and a low number of samples we might want to put an extra effort in order to achieve a desired cognitive effect. 
 
-## Choose probabilistic variables and links between them
+## 3. Choose probabilistic variables and links between them
 
 Please check the [Probabilistic Examples](Probabilistic-Examples) page.
 
-## Encode changes of behavior based on the user's responses or the time that has passed
+## 4. Encode changes of behavior based on the user's responses or the time that has passed
 
 The method UpdateModel() is called frequently. This method allows a bot designer to:
 
