@@ -64,7 +64,7 @@ From each category we sample "interactions". Interactions are pre-sampled, altho
     |GoOut: 2
     |**SuggestGoToGym_missing: 2**
 
-If we sample for too many items then there might not be enough. These are showed as "Category__missing". This is a problem, but not in the case where we know that will re-sample again soon with a change in the probabilities that will result in no missing items.  
+If we sample for too many items then there might not be enough. These are showed as "Category__missing". This is a problem, but not in the case where we know that will re-sample again soon with a change in the probabilities that will result in no missing items. Please also check the [Add a concept](Add-a-concept) page.
 
 ## 5. Choose probabilistic variables and links between them
 
@@ -119,3 +119,7 @@ if (factSport.IsAnswered && context.Phrases.IsNo(factSport.Value))
 ```
 In the end we decide whether the behavior of the bot should be affected by setting the variable 'requestRegeneration' to true. This triggers a re-sampling and thus increases (or decreases) the number of sport suggestions the user will encounter for a fixed amount of time. For example instead of 3 sports suggestions per hour, he will get 5.
 
+You will also need to go through these subjects:
+*  [Building a response](Building-a-response)
+*  [Distribution over the items inside a category](Distribution-inside-a-category)
+*  [Adjust when a category runs out of items](Planning-and-running-out-of-items)
