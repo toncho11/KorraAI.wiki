@@ -20,9 +20,9 @@ It is recommended to start with the model already provided called Joi. If you ju
 
 ## 1. Create a new model
 
-KorraAIModel is a C# class that allows you to bring together everything that defines bot your building. All the parameters, distributions, items are accessible from this class. An exception is the list of random variables.
+[KorraAIModel class](KorraAIModel-class) is a C# class that allows you to bring together everything that defines bot your building. All the parameters, distributions, items are accessible from this class. An exception is the list of random variables.
 
-## 2. Categories, Items and Main Interaction Distribution
+## 2,3. Categories, Items and Main Interaction Distribution
 
 Currently encoded categories:
 
@@ -91,11 +91,11 @@ The KorraAI bot framework gives control over events related to the appearance of
 
 Although the Normal distribution (as well Uniform) is continuous, but there are ways to sample (or rather generate) a discrete value from it. Another aspect is that the theory of probability distribution works only when we are using a rather large amount of samples. If we have a low amount of items and a low number of samples we might want to put an extra effort in order to achieve a desired cognitive effect. 
 
-## 3. Choose probabilistic variables and links between them
+## 5. Choose probabilistic variables and links between them
 
 Please check the [Probabilistic Examples](Probabilistic-Examples) page.
 
-## 4. Encode changes of behavior based on the user's responses or the time that has passed
+## 6. Encode changes of behavior based on the user's responses or the time that has passed
 
 The method UpdateModel() is called frequently. This method allows a bot designer to:
 
