@@ -22,7 +22,7 @@ It is recommended to start with the model already provided called Joi. If you ju
 
 [KorraAIModel class](KorraAIModel-class) is a C# class that allows you to bring together everything that defines bot your building. All the parameters, distributions, items are accessible from this class. An exception is the list of random variables.
 
-## 2,3. Categories, Items and Main Interaction Distribution
+## 2,3,4. Categories, Items and Main Interaction Distribution
 
 Currently encoded categories:
 
@@ -66,7 +66,11 @@ From each category we sample "interactions". Interactions are pre-sampled, altho
 
 If we sample for too many items then there might not be enough. These are showed as "Category__missing". This is a problem, but not in the case where we know that will re-sample again soon with a change in the probabilities that will result in no missing items.  
 
-## 4. Adjust cognitive distributions provided by KorraAI
+## 5. Choose probabilistic variables and links between them
+
+Please check the [Probabilistic Examples](Probabilistic-Examples) page.
+
+## 6. Adjust cognitive distributions provided by KorraAI
 
 The KorraAI bot framework gives control over events related to the appearance of the bot as well as certain timings events. The following are currently supplied to the bot designer.
 
@@ -90,10 +94,6 @@ The KorraAI bot framework gives control over events related to the appearance of
     int GetNextOutfit(int[] activeOutfitsIndexes, int lastOutfitUsed);
 
 Although the Normal distribution (as well Uniform) is continuous, but there are ways to sample (or rather generate) a discrete value from it. Another aspect is that the theory of probability distribution works only when we are using a rather large amount of samples. If we have a low amount of items and a low number of samples we might want to put an extra effort in order to achieve a desired cognitive effect. 
-
-## 5. Choose probabilistic variables and links between them
-
-Please check the [Probabilistic Examples](Probabilistic-Examples) page.
 
 ## 6. Encode changes of behavior based on the user's responses or the time that has passed
 
