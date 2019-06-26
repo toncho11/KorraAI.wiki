@@ -5,6 +5,7 @@ Please refer to the list on the right to access individual pages.
 
 In order to start coding for KorraAI you need to go through pages:
 
+*  [Architecture](Architecture)
 *  [Tutorial](Tutorial)
 *  [KorraAIModel class](KorraAIModel-class)
 *  [Add a concept](Add-a-concept)
