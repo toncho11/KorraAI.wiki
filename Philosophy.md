@@ -20,7 +20,7 @@ Sometimes though is is not easy to construct a Bayesian network that corresponds
 
 ***
 
-Interactions initiated by the user are currently not supported. This sounds unnatural, but it is not uncommon. Imagine a sales agent. The objective of the sales agent is to guide the conversation until reaching an objective by performing a series interactions in order to apply its sales strategy. Also the main problem is the vast number of interactions (mainly questions and reflections) that the user can perform. These first must be correctly translated from voice to text and then NLP(Natural Language Processing) and Semantic Annotation must be applied. The result next could be linked with current model: saying something more positive or more negative, etc. 
+Interactions initiated by the user are currently not supported. This sounds unnatural, but it is not uncommon. Imagine a sales agent or comedian. The objective of the sales agent is to guide the conversation until reaching an objective by performing a series interactions in order to apply its sales strategy. A comedian mainly tells jokes with some interaction with the public. Also the main problem is the vast number of interactions (mainly questions and reflections) that the user can perform. These first must be correctly translated from voice to text and then NLP(Natural Language Processing) and Semantic Annotation must be applied. The result next could be linked with current model: saying something more positive or more negative, etc. 
 
 If we simplify (as we often do) interactions in the direction user -> bot can be of 3 categories:
 
