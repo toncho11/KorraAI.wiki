@@ -2,6 +2,6 @@
 
 
 Items database
-[[Images/Items.png]]
+[[blob/master/Images/Items.png]]
 
 Interaction loop
