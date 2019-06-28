@@ -1,2 +1,7 @@
-TODO tommorow
-Several diagrams that show the connections 
+Items diagram
+
+
+Items database
+![](fdgdfgdf) 
+
+Interaction loop
