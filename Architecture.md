@@ -2,6 +2,6 @@ Items diagram
 
 
 Items database
-![image](Items.png) 
+![image](../../Images/Items.png) 
 
 Interaction loop
