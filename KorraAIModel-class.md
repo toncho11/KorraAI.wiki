@@ -45,4 +45,4 @@ public interface IKorraAIModel
     }
 ```
 
-The methods of the interface are called to control the bot. For example GetCognitiveDist() supplies the distributions that will be used to control things like how often the bot smiles, the different time-outs, etc. And methods like InspectNextInteraction() act like hooks, they allow you to modify to add code logic before or after an interaction. 
+The methods of the interface are called to control the bot. For example GetCognitiveDist() supplies the distributions that will be used to control things like how often the bot smiles, the different time-outs, etc. And methods like InspectNextInteraction() act like hooks, they allow you to modify or to add code logic before or after an interaction. 
