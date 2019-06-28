@@ -2,6 +2,6 @@ Items diagram
 
 
 Items database
-![](fdgdfgdf) 
+![image](fdgdfgdf) 
 
 Interaction loop
