@@ -1,8 +1,8 @@
-![text](Items.png)Items diagram
+## Items Database
+
+[[https://github.com/toncho11/KorraAI/blob/master/Images/Items.png]]
 
 
-Items database
+## Interaction loop
 
-[[Images/Items.png]]
-
-Interaction loop
+[[https://github.com/toncho11/KorraAI/blob/master/Images/Architecture.png]]
