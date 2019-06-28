@@ -3,6 +3,7 @@ Related pages: [[Philosophy]]
 
 [[https://github.com/toncho11/KorraAI/blob/master/Images/Items.png]]
 
+## Facts
 
 ## Interaction loop
 
