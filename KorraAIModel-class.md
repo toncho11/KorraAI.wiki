@@ -22,7 +22,14 @@ public interface IKorraAIModel
         /// <param name="pureFactUpdated"></param>
         /// <param name="uncertainFactUpdated"></param>
         /// <returns></returns>
-        bool ModelUpdate(TimeSpan timeSinceStart, bool pureFactUpdated, bool uncertainFactUpdated); 
+        bool ModelUpdate(TimeSpan timeSinceStart, bool pureFactUpdated, bool uncertainFactUpdated);
+
+        /// <summary>
+        /// It gives you access to all upcoming interactions
+        /// Here you can insert a new interaction or modify an existing one
+        /// </summary>
+        /// <param name="interactions"></param>
+        bool InteractionsUpdate(TimeSpan timeSinceStart, int interactionsDoneSinceStart, ref Queue<CommItem> interactions);
 
         /// <summary>
         /// Here you can modify the response to the user (for special cases)
@@ -31,11 +38,10 @@ public interface IKorraAIModel
         void BeforeAnalyseUserResponse(PureFact fact);
 
         /// <summary>
-        /// It gives access to all upcoming interactions
-        /// Here you can insert a new interaction or modify existing one (for special cases)
+        /// Inspect the next interaction
         /// </summary>
-        /// <param name="interactions"></param>
-        void InspectNextInteraction(ref Queue<CommItem> interactions);
+        /// <param name="nextInteraction"></param>
+        void InspectNextInteraction(CommItem nextInteraction);
 
         /// <summary>
         /// Describes how distributions change while performing sampling and a certain category is depleted from items
