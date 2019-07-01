@@ -3,7 +3,34 @@ Related pages: [[Philosophy]]
 
 [[https://github.com/toncho11/KorraAI/blob/master/Images/Items.png]]
 
-## Facts
+### Facts
+Facts are complex items. Pure Facts stored exact information such as as: age, location, binary responses to questions. 
+Pure facts provide information for either:
+*  bot
+*  user
+Pure facts are currently either:
+*  question about the user
+*  information about the bot
+When in the form of a question about the user there are two possibilities for reaction:
+*  predefined positive and negative reaction to the user response
+*  functions that analyse the answer and respond
+
+The Uncertain Fact type stores variable information. Examples are: the user being tired, sleepy, in a good mood etc. The level of uncertainty is always defined in [0..1]. 
+An Uncertain Fact can also be linked to:
+*  bot
+*  user
+An uncertain fact is always linked to probabilistic variable that stores the uncertainty. It usally has 3 predefined answers and each one corresponds to a predefined probability. 
+
+```C#
+UncertainFacts.AddUncertainFact(new UncertainFact("UserIsTired", false, "Do you feel tired?",
+                                        new VarRef<FiniteDist<bool>>(() => ProbVariables.User.Tired, val => { ProbVariables.User.Tired = val; }),
+                                        new string[3] { "No", "A little bit", "Yes" }, new double[3] { 0.2, 0.6, 0.9 },
+                                        UIAnswer.MultiAnswer
+                                        ));
+```
+
+### Non-Facts
+
 
 ## Interaction loop
 
