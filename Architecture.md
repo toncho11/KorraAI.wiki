@@ -22,11 +22,13 @@ An Uncertain Fact can also be linked to:
 An uncertain fact is always linked to probabilistic variable that stores the uncertainty. It usally has 3 predefined answers and each one corresponds to a predefined probability. 
 
 ```C#
-UncertainFacts.AddUncertainFact(new UncertainFact("UserIsTired", false, "Do you feel tired?",
-                                        new VarRef<FiniteDist<bool>>(() => ProbVariables.User.Tired, val => { ProbVariables.User.Tired = val; }),
-                                        new string[3] { "No", "A little bit", "Yes" }, new double[3] { 0.2, 0.6, 0.9 },
-                                        UIAnswer.MultiAnswer
-                                        ));
+new UncertainFact("UserIsTired", 
+                   false, 
+                   "Do you feel tired?",
+                   new VarRef<FiniteDist<bool>>(() => ProbVariables.User.Tired, val => { ProbVariables.User.Tired = val; }),
+                   new string[3] { "No", "A little bit", "Yes" }, new double[3] { 0.2, 0.6, 0.9 },
+                   UIAnswer.MultiAnswer
+                 ));
 ```
 
 ### Non-Facts
