@@ -50,3 +50,25 @@ We can describe the actions performed by humans with a probabilistic distributio
 [[https://github.com/toncho11/KorraAI/blob/master/Images/Architecture.png]]
 
 Next you should continue with the [Tutorial](Tutorial).
+
+## How to store uncertain information
+
+## Adjusting the main distribution and making interactions more human like
+
+## Handling depleted categories
+
+## Selection of items inside a category
+
+### Permutation
+
+### Subgroups with different probabilities
+
+### Explicitly tagging items
+
+## Response handling
+
+### Predefined positive and negative response
+
+### Functions (including validation)
+
+## Cognitive distributions
