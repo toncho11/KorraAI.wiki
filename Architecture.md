@@ -1,5 +1,6 @@
 Related pages: [[Philosophy]]
 ## Items Database
+Below is the classification of items, often called "interactions". Each interaction usually has a category or "action group".
 
 [[https://github.com/toncho11/KorraAI/blob/master/Images/Items.png]]
 
@@ -43,11 +44,14 @@ new UncertainFact("UserIsTired",
 Non-facts are items that usually contain just a text such as: joke, sport recommendation, music suggestion, etc. It can be also non-verbal, for example the bot might change clothes. 
 
 ## Main distribution
-We can describe the actions performed by humans with a probabilistic distribution. When we wake up we mostly hungry ...
+
+We can describe the actions performed by humans with a probabilistic distribution. When we wake up we are mostly hungry, so interactions related to food are more likely. After work interactions related to amusement more likely. So a bot can act accordingly. For example a bot can start offering more food suggestions in the morning, at noon and in the evening compared to when it is not the time we human seat. This is equivalent to sampling from several categories and increasing the probability of "Food suggestions" around the times when I person eats. We can have several categories and we can increase to decrease the probability of taking a sample (an item, an interaction) depending on the communication with the user, the time of the day, time elapsed etc. We name a "Main distribution" the top distribution that governs the principal categories used to model the bot.
 
 ## Interaction loop
 
 [[https://github.com/toncho11/KorraAI/blob/master/Images/Architecture.png]]
+
+
 
 Next you should continue with the [Tutorial](Tutorial).
 
