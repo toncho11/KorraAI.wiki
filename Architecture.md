@@ -40,7 +40,10 @@ new UncertainFact("UserIsTired",
 ```
 
 ### Non-Facts
+Non-facts are items that usually contain just a text such as: joke, sport recommendation, music suggestion, etc. It can be also non-verbal, for example the bot might change clothes. 
 
+## Main distribution
+We can describe the actions performed by humans with a probabilistic distribution. When we wake up we mostly hungry ...
 
 ## Interaction loop
 
