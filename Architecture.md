@@ -1,4 +1,7 @@
 Related pages: [[Philosophy]]
+
+We call "architecture" the model we are suing. The model proposes methods on how to encode or formalize an observed enitity. In this case the model focuses on certain aspects of the human behavior. These are how choose and initiate interaction with a human subject and how the behavior changes over time and in respect to the human's responses. It also proposes way to encode some knowledge and reactions to the interaction with the human subject.   
+
 ## Items Database
 Below is the classification of items, often called "interactions". Each interaction usually has a category or "action group".
 
