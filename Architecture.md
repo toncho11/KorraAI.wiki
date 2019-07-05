@@ -1,6 +1,6 @@
 Related pages: [[Philosophy]]
 
-We call "architecture" the model we are suing. The model proposes methods on how to encode or formalize an observed enitity. In this case the model focuses on certain aspects of the human behavior. These are how choose and initiate interaction with a human subject and how the behavior changes over time and in respect to the human's responses. It also proposes way to encode some knowledge and reactions to the interaction with the human subject.   
+We call "architecture" the model we are proposing and which is implemented in KorraAI. A model encodes or formalizes an observed entity. Here the model focuses on certain aspects of the human behavior. These are how to choose and initiate interaction with a human subject and how the behavior changes over time and in respect to the human's responses. It also proposes way to encode some knowledge and reactions to the interaction with the human subject.   
 
 ## Items Database
 Below is the classification of items, often called "interactions". Each interaction usually has a category or "action group".
