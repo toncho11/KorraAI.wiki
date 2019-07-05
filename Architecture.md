@@ -60,6 +60,10 @@ Next you should continue with the [Tutorial](Tutorial).
 
 ## How to store uncertain information
 
+### Single state
+
+### Probabilistic inference
+
 ## Adjusting the main distribution and making interactions more human like
 
 ## Handling depleted categories
