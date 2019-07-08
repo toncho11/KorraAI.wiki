@@ -20,7 +20,7 @@ It is recommended to start with the model already provided called Joi. If you ju
 
 ## 1. Create a new model
 
-[KorraAIModel class](KorraAIModel-class) is a C# class that allows you to bring together everything that defines your bot. The model Joi uses this class (actually an interface). This is your starting point that will guide you. All the parameters, distributions and items are accessible from this class. An exception is the list of random variables, which accessible by the ProbVariables class. 
+[KorraAIModel class](KorraAIModel-class) is a C# class that allows you to bring together everything that defines your bot. The model Joi uses this class (actually an interface). This is your starting point. All the parameters, distributions and items are accessible from this class. An exception is the list of random variables, which accessible by the ProbVariables class. 
 
 ## 2,3,4. Categories, Items and Main Interaction Distribution
 
@@ -51,7 +51,7 @@ The 'MakeSuggestion' category has subcategories:
     SuggestToWatchMovie  9.31% #########
          SuggestGoToGym  9.31% #########  
 
-From each category we sample "interactions". Interactions are pre-sampled, although we could sample just one before using it. We encoded a distribution, so it should matter if we sampled 100, 1000 or 1, we should get the same proportions in the end. Pre-sampling also helps to verify that we really got the distribution we wanted and that can be verified even at run-time. Pre-sampling also helps with debugging. The final result is a list of interactions ready to executed in the conversation with the user. The CompanionLog.txt contains all this information. Also a statistics is added saying how many items were assigned to each cateogory:
+From each category we sample "interactions", also called "items". Interactions are pre-sampled, although we could sample just one before using it. We encoded a distribution, so it should not matter if we sampled 100, 1000 or 1, we should get the same proportions in the end. Pre-sampling also helps to verify that we really got the distribution we wanted and that can be verified even at run-time. Pre-sampling also helps with debugging. The final result is a list of interactions ready to be executed in the conversation with the user. The CompanionLog.txt contains all this information. Also statistics are available describing how many items were assigned to each category:
 
     |SuggestGoToGym: 8
     |AskPureFactQuestionAboutUser: 0
@@ -64,11 +64,11 @@ From each category we sample "interactions". Interactions are pre-sampled, altho
     |GoOut: 2
     |**SuggestGoToGym_missing: 2**
 
-If we sample for too many items then there might not be enough. These are showed as "Category__missing". This is a problem, but not in the case where we know that will re-sample again soon with a change in the probabilities that will result in no missing items. Please also check the [Add a concept](Add-a-concept) page.
+If we sample for too many items then there might not be enough items. These are showed as "Category__missing". Probabilities are adjusted once a category is depleted. Please also check the [Add a concept](Add-a-concept) page.
 
 ## 5. Choose probabilistic variables and links between them
 
-Please check the [Probabilistic Examples](Probabilistic-Examples) page. Probabilstic modelling can be a hard task, so you can skip it for now until you feel comfortable with it. 
+Please check the [Probabilistic Examples](Probabilistic-Examples) page. Probabilistic modelling can be a hard task, so you can skip it for now until you feel comfortable with it. 
 
 ## 6. Adjust cognitive distributions provided by KorraAI
 
