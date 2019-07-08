@@ -46,15 +46,33 @@ new UncertainFact("UserIsTired",
 ### Non-Facts
 Non-facts are items that usually contain just a text such as: joke, sport recommendation, music suggestion, etc. It can be also non-verbal, for example the bot might change clothes. 
 
-## Main distribution
+## Interaction loop and Main distribution
 
-We can describe the actions performed by humans with a probabilistic distribution. When we wake up we are mostly hungry, so interactions related to food are more likely. After work interactions related to amusement more likely. So a bot can act accordingly. For example a bot can start offering more food suggestions in the morning, at noon and in the evening compared to when it is not the time we human seat. This is equivalent to sampling from several categories and increasing the probability of "Food suggestions" around the times when I person eats. We can have several categories and we can increase to decrease the probability of taking a sample (an item, an interaction) depending on the communication with the user, the time of the day, time elapsed etc. We name a "Main distribution" the top distribution that governs the principal categories used to model the bot.
+We can describe the actions performed by humans with a probabilistic distribution. When we wake up we are mostly hungry, so interactions related to food are more likely. After work interactions related to amusement more likely. So a bot can act accordingly. For example a bot can start offering more food suggestions in the morning, at noon and in the evening compared to when it is not the time we human seat. This is equivalent to sampling from several categories and increasing the probability of "Food suggestions" around the times when a person eats. We can have several categories and we can increase or decrease the probability of taking a sample (an item, an interaction) depending on the communication with the user, the time of the day, time elapsed etc. We name a "Main distribution" the top distribution that governs the principal categories used to model the bot.
 
-## Interaction loop
+Currently encoded categories:
 
+                  MakeSuggestion  Say a joke, suggest a movie to watch, play a song
+         AskUncertanFactQuestion  Ex. "Are you tired?" , how much tired can vary
+    AskPureFactQuestionAboutUser  Ex. "How old are you?", an exact fact about the user
+       SharePureFactInfoAboutBot  Ex. "I am 30 years old", an exact fact about the bot
+          ChangeVisualAppearance  Changing clothes from time to time.
+           ExpressingMentalState  Ex. "I am definitely in a good mood today!", how much happy can vary
+
+For each category a probability can be assigned depending on the behavior we want to encode. 
+The following is an example of a initial configuration:
+
+              MakeSuggestion  37.5% #####################################
+     AskUncertanFactQuestion 0.791% 
+AskPureFactQuestionAboutUser  27.7% ###########################
+   SharePureFactInfoAboutBot  31.6% ###############################
+      ChangeVisualAppearance  1.19% #
+       ExpressingMentalState  1.19% #
+
+The following is a diagram of the interaction loop:
 [[https://github.com/toncho11/KorraAI/blob/master/Images/Architecture.png]]
 
-
+Once the bot is started it loads a list of its categories, probabilities for each category, items for each category. Next it builds the "Main distribution" and it samples 100 items to be used in interacting with the user. Re-sampling is an expensive operation so a certain delay is encoded. Every change in the probabilistic model can request a re-sampling. So a check is performed every 5 minutes and if such a requested is made, re-sampling is performed.
 
 Next you should continue with the [Tutorial](Tutorial).
 
