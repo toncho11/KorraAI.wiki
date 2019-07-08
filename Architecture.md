@@ -118,6 +118,10 @@ Here we are using the [Probabilistic Programming library](https://github.com/joa
 
 More examples can be found in [Probabilistic Examples](Probabilistic Examples)
 
+## Encoding surprise
+
+Another behavior pattern is surprise. It can be modeled by a Bayesian network where a probability of observed evidence (POE) is used to calculate probability of the information provided by the user. Some inference algorithms are specifically designed for calculating POE. We can design a threshold whether the system should issue a statement expressing a surprise/disbelief or ask explicitly for the correct information. 
+
 ## Timelines
 Because we have chosen to sample and buffer the interactions for example from the Main distribution, this creates a projected timeline. This creates problem  
 
