@@ -71,6 +71,7 @@ public static FiniteDist<bool> InAGoodMood = BernoulliF(Prob(0.6)); //tuned by a
 
 We are using probabilistic programming to encode Bayesian networks.
 This is the Bayesian network:
+[[https://github.com/toncho11/KorraAI/blob/master/Images/JokeTellingRate.png]]
 
 It includes three probabilistic variables. 
 ```C#
