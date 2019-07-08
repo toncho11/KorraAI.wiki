@@ -77,7 +77,17 @@ public static FiniteDist<bool> TellJoke =
            from joke in BernoulliF(TellJokeProb(like, mood))
            select joke;
 ```
+So this is encoded using probabilistic programming (PP). PP has these advantages:
+
+*  Inference and modelling are completely separate; we can define models without caring how we're going to do inference 
+*  Probabilistic inference is built-in and its intrinsic remain hidden 
+*  Models can be specified in a declarative manner 
+*  Models compose freely, allowing us to construct complex models from simpler ones 
+
+Here we are using the [Probabilistic Programming library](https://github.com/joashc/csharp-probability-monad) that uses C# as base language. This library calculates an exact solution and it uses the three rules of probabilistic reference: the chain rule, the total probability rule (the law of total probability) and the Bayes’ rule. For complex Bayes networks with more dependencies and a large number of variables an exact factored or sampling algorithm should be used such as Variable Elimination and Importance Sampling.
+
 More examples can be found in [Probabilistic Examples](Probabilistic Examples)
+
 ## Adjusting the main distribution and making interactions more human like
 
 ## Timelines
