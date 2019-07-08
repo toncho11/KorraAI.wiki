@@ -145,3 +145,9 @@ Usually interactions are generated
 ### Functions (including validation)
 
 ## Cognitive distributions
+
+The bot actor provided by KorraAI can be further adjusted by providing distributions over:
+*  time between interactions
+*  smiles - how often the bot smiles, for example Normal(12, 3) where mean = 12, variance = 3
+*  timeout of questions
+
