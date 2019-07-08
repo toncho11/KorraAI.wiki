@@ -163,5 +163,5 @@ The bot actor provided by KorraAI can be further adjusted by providing distribut
 
 ## Supporting several languages
 
-The provided example Joi is encoded in English whicj means that the items in each category are in English. KorraAI can speak in another language and this has already been done to some degree for French and Japanese.
+The provided example Joi is encoded in English which means that the items in each category are in English. KorraAI can speak in another language and this has already been done to some degree for French and Japanese.
 
