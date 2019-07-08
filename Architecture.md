@@ -61,9 +61,23 @@ Next you should continue with the [Tutorial](Tutorial).
 ## How to store uncertain information
 
 ### Single state
-
+```C#
+public static FiniteDist<bool> InAGoodMood = BernoulliF(Prob(0.6)); //tuned by a natural question
+```
 ### Probabilistic inference
 
+We are using probabilistic programming to encode Bayesian networks.
+This is the Bayesian network:
+
+It includes three probabilistic variables. 
+```C#
+public static FiniteDist<bool> TellJoke =
+           from like in User.JokeRate    //tuned by natural question
+           from mood in User.InAGoodMood //tuned by natural question
+           from joke in BernoulliF(TellJokeProb(like, mood))
+           select joke;
+```
+More examples can be found in [Probabilistic Examples](Probabilistic Examples)
 ## Adjusting the main distribution and making interactions more human like
 
 ## Timelines
