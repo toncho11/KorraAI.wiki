@@ -66,7 +66,9 @@ Next you should continue with the [Tutorial](Tutorial).
 
 ## Adjusting the main distribution and making interactions more human like
 
-## Handling depleted categories
+## Timelines
+
+### Handling depleted categories
 
 ## Selection of items inside a category
 
