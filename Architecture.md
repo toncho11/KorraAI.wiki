@@ -61,9 +61,12 @@ Next you should continue with the [Tutorial](Tutorial).
 ## How to store uncertain information
 
 ### Single state
+A single state can be modeled using the Bernoulli distribution.
 ```C#
 public static FiniteDist<bool> InAGoodMood = BernoulliF(Prob(0.6)); //tuned by a natural question
 ```
+0.6 is the required parameter of the Bernoulli distribution where 0.6 is probability of the user interacting with bot being tired.
+
 ### Probabilistic inference
 
 We are using probabilistic programming to encode Bayesian networks.
