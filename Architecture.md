@@ -138,11 +138,21 @@ Usually interactions are generated
 
 ### Explicitly tagging items
 
+## Repeatable questions
+
+These are questions usually that contain uncertain information and state described by them can change over time. A distribution can say that a repeatable question "Are you tired" should be asked no sooner than 30 minutes.
+
 ## Response handling
 
-### Predefined positive and negative response
+Facts are responsible for asking questions and reacting to the user's responses.
+
+### Predefined texts
+
+Facts which can contain: a positive response, negative or acknowledgement. In KorraAI often responses are generated using a distribution over several main phrases and each part of the text can also follow a distribution. This is done to avoid repeating the same phrase each time (especially if it is a question that can be asked several times)
 
 ### Functions (including validation)
+
+Alternatively a Fact can use a function that: receives the user's response, validates it, consults other facts or/and the probabilistic models and it generates a response. 
 
 ## Cognitive distributions
 
@@ -150,4 +160,8 @@ The bot actor provided by KorraAI can be further adjusted by providing distribut
 *  time between interactions
 *  smiles - how often the bot smiles, for example Normal(12, 3) where mean = 12, variance = 3
 *  timeout of questions
+
+## Supporting several languages
+
+The provided example Joi is encoded in English whicj means that the items in each category are in English. KorraAI can speak in another language and this has already been done to some degree for French and Japanese.
 
