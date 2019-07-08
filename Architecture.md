@@ -69,7 +69,7 @@ public static FiniteDist<bool> InAGoodMood = BernoulliF(Prob(0.6)); //tuned by a
 
 ### Probabilistic inference
 
-We are using probabilistic programming to encode Bayesian networks.
+We are using Probabilistic Programming (PP) to encode Bayesian networks.
 This is the Bayesian network:
 [[https://github.com/toncho11/KorraAI/blob/master/Images/JokeTellingRate.png]]
 
@@ -88,8 +88,8 @@ public static FiniteDist<bool> TellJoke =
             from joke in BernoulliF(TellJokeProb(like, mood))
             select joke;
 ```
-Bayesian network is a compact model that allows us to ask questions for each one of the variables.
-The above is encoded using probabilistic programming (PP). PP has these advantages:
+Bayesian network is a compact model that allows us to ask questions for each one of the variables, no matter the direction of causality.
+PP has these advantages:
 
 *  Inference and modelling are completely separate; we can define models without caring how we're going to do inference 
 *  Probabilistic inference is built-in and its intrinsic remain hidden 
@@ -100,9 +100,11 @@ Here we are using the [Probabilistic Programming library](https://github.com/joa
 
 More examples can be found in [Probabilistic Examples](Probabilistic Examples)
 
-## Adjusting the main distribution and making interactions more human like
-
 ## Timelines
+Because we have chosen to sample and buffer the interactions for example from the Main distribution, this creates a projected timeline. This creates problem  
+
+## Adjusting the main distribution and making interactions more human like
+Usually interactions are generated 
 
 ### Handling depleted categories
 
