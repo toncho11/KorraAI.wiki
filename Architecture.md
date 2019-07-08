@@ -73,15 +73,23 @@ We are using probabilistic programming to encode Bayesian networks.
 This is the Bayesian network:
 [[https://github.com/toncho11/KorraAI/blob/master/Images/JokeTellingRate.png]]
 
-It includes three probabilistic variables. 
+It includes three probabilistic variables. A bot designer can set the probabilistic variables himself with some  a prior knowledge and adjust them alter using a connected fact that will ask the user a natural question that will be translated to the parameters of type of probabilistic variable used.   
 ```C#
+private static Func<bool, bool, Prob> TellJokeProb = (likesJoke, inGoodMood) => //used below in "TellJoke"
+            {
+                if (likesJoke && inGoodMood) return Prob(0.4);  //good mood translates to average amount of jokes
+                if (likesJoke && !inGoodMood) return Prob(0.9); //not good mood requires more jokes
+
+                return Prob(0.2); //does not like jokes, then the mood does not matter, the result is less jokes
+            };
 public static FiniteDist<bool> TellJoke =
-           from like in User.JokeRate    //tuned by natural question
-           from mood in User.InAGoodMood //tuned by natural question
-           from joke in BernoulliF(TellJokeProb(like, mood))
-           select joke;
+            from like in User.JokeRate    //tuned by natural question
+            from mood in User.InAGoodMood //tuned by natural question
+            from joke in BernoulliF(TellJokeProb(like, mood))
+            select joke;
 ```
-So this is encoded using probabilistic programming (PP). PP has these advantages:
+Bayesian network is a compact model that allows us to ask questions for each one of the variables.
+The above is encoded using probabilistic programming (PP). PP has these advantages:
 
 *  Inference and modelling are completely separate; we can define models without caring how we're going to do inference 
 *  Probabilistic inference is built-in and its intrinsic remain hidden 
