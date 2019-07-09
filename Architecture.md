@@ -199,7 +199,7 @@ These are questions usually that are related to uncertain information or state. 
 
 ## Cognitive distributions
 
-The bot actor provided by KorraAI can be further adjusted by providing distributions over:
+The bot actor appearance provided by KorraAI can be further adjusted by providing distributions over:
 *  time between interactions, for example Normal(4.7, 1) where mean = 12, variance = 3, in seconds
 *  smiles - how often the bot smiles, for example Normal(12, 3) where mean = 12, variance = 3, in seconds
 *  timeout of questions
