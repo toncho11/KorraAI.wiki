@@ -19,7 +19,7 @@ Pure facts are currently either:
 
 #### Questions and Answers
 
-Facts which can contain: a positive response, negative or acknowledgement. In KorraAI often responses are generated using a distribution over several main phrases and each part of the text can also follow a distribution. This is done to avoid repeating the same phrase each time (especially if it is a question that can be asked several times)
+Facts can contain: a positive response, negative or acknowledgement. In KorraAI often responses are generated using a distribution over several main phrases and each part of the text can also follow a distribution. This is done to avoid repeating the same phrase each time (especially if it is a question that can be asked several times)
 
 ```C#
 new PureFact("UserAge", PureFactType.AboutUser, "How old are you?", phrases.ProcessAge, UIAnswer.Text));
@@ -130,29 +130,30 @@ Another behavior pattern is surprise. It can be modeled by a Bayesian network wh
 
 ## Handling depleted categories
 
-While performing sampling from par example the Main distribution we can run out items for specific category. In this case a solution is to for example set the probability of this category to 0 and continue the sampling. Unfortunately that creates a problem because after normalization the probability that was before taken by the depleted category will now go proportionally to the other categories that still have items. While this sounds logical it also creates a problem. Increasing the probability of a certain category might be unwanted. KorraAI provides a place, a C# method to handle these situations. A solution is to provide new probabilities for each category once a depleted category is detected. This might be difficult to encode and manage. Another solution is to set some categories to be fixed while others are allowed to shrink or expand in therms of probability. This means that the normalization is applied to only the categories that are allowed to shrink and expand and not on all categories which the current default.
+While performing sampling from par example the Main distribution we can run out items for a specific category. In this case a solution is to for example set the probability of this category to 0 and continue the sampling. Unfortunately that creates a problem because after normalization the probability that was before taken by the depleted category will now go proportionally to the other categories that still have items. While this sounds logical increasing the probability of a certain category might be unwanted. KorraAI provides a place, a C# method to handle these situations. A solution is to provide new probabilities for each category once a depleted category is detected. This might be difficult to encode and manage. Another solution is to set some categories to be fixed while others are allowed to shrink or expand in therms of probability. This means that the normalization is applied to only the categories that are allowed to shrink and expand and not on all categories.
 
 ## Examples of adjusting the main distribution and speech adaptation
 
 Once the interactions are generated additional operations are performed by the "SpeechAdaptation" module in KorraAI.
 
-*  if the name of the user available, the name is used for certain Suggestions "Peter, I suggest going out for a pizza this evening"
-*  adding a distribution where in 1/3 of the cases after a joke the bot makes a pause and it says "That was joke, you got that, right?"
-*  the two interactions are put together "the bot presents his/hers name" and the "bot asks about the user's name". It because this how it happens in real human to human conversation
-*  some interactions are removed in the beginning. For example after the initial greeting it would not be very smart to play a song, this might actually bore the user, who usually has high expectations when starting the bot
+*  if the name of the user is available, the name is used for certain Suggestions "**Peter**, I suggest going out for a pizza this evening"
+*  adding a distribution where in 1/3 of the cases after a joke the bot makes a pause and it says "That was joke, you got that, right?".
+*  two interactions are always put together "the bot presents his/hers name" and the "bot asks about the user's name". It is because this is how it happens in real human to human conversation
+*  some interactions are removed in the beginning. For example after the initial greeting it would not be very smart to play a song, this might actually bore the user, who usually has high expectations when the user starts the interaction with the bot
 
-All these are already used in KorraAI.
+All these are already used in KorraAI and can be easily re-used for new bots.
 
 ## Selection of items inside a category
 
 ### Explicitly tagging items
+
 For example some jokes are labeled as "Delayed" or "Mildly offensive". When we start a conversation with a new person usually it takes some time before we get close, so some of the jokes are to be used later in the conversation.
 
 ### Combination with or without repetition
 A problem arises when we have a small list of items and a low number of samples taken. We would like to present the items in a random way with repetition. Having a repetition means that the same item can be selected more than once and thus leaving another item never used (or not selected for a long time). Also we would like to show all the items at least once, so the user can be aware that they exist. A strategy can be to first create a combination without repetition and then once the user has seen all, we switch to a combination with repetition. KorraAI provides helper methods for this strategy.
 
 ### Subgroups with different probabilities
-A group of items can be divided in sub-groups. For example all "Delayed" vs "Non-delayed". Questions such as "What is your name?" or "Where do you come from?" are usually asked in the beginning when people meet for the first time.
+A group of items can be divided in sub-groups. For example all "Delayed" vs "Non-delayed". Questions such as "What is your name?" or "Where do you come from?" are usually asked in the beginning when people meet for the first time before "Did you watch a movie yesterday?"
 
 ```C#
 string[] group1 = { "UserName" }; //conversation should start with these
@@ -178,15 +179,11 @@ string[] group3 = { "UserLocation", "UserNationality", "UserIsMarried", "UserHas
              else itemProbs.Add(new ItemProb<string>(fact.Name, Prob(0.06))); //all the other pure facts not in group1 and group 2
     }
 ```
-As you can see the probabilities 0.99, 0.8, 0.20, 0.06 are assigned to each group. The advantage is that we still leave the possibility of asking a question from group 3 fro example, we just make it less probable. And this is done to make the bot less predictable and more human like.  
+As you can see the probabilities 0.99, 0.8, 0.20, 0.06 are assigned to each group. The advantage is that we still leave the possibility of asking a question from group 3, we just make it less probable. And this is done to make the bot less predictable and more human like.  
   
 ## Repeatable questions
 
-These are questions usually that contain uncertain information and state described by them can change over time. A distribution can say that a repeatable question "Are you tired" should be asked no sooner than 30 minutes.
-
-## Questions and response handling 
-
-Facts are responsible for asking questions and reacting to the user's responses.
+These are questions usually that are related to uncertain information or state. Certain states can change over time. A distribution can say that a repeatable question "Are you tired" should be asked no sooner than 30 minutes.
 
 ## Cognitive distributions
 
