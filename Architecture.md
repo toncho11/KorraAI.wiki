@@ -22,11 +22,6 @@ Pure facts are currently either:
 Facts can contain: a positive response, negative or acknowledgement.
 
 ```C#
-new PureFact("UserAge", PureFactType.AboutUser, "How old are you?", phrases.ProcessAge, UIAnswer.Text));
-```
-Alternatively a Fact can use a function that: receives the user's response, validates it, consults other facts or/and the probabilistic models and it generates a response.
-
-```C#
 new PureFact
    ("UserLikesBoss", PureFactType.JokeQuestion, "Do you like your boss?", 
     new string[] { phrases.Yes(), phrases.No() }, "", 
@@ -35,6 +30,11 @@ new PureFact
     "I do not believe you!"
    )
 );
+```
+Alternatively a Fact can use a function that: receives the user's response, validates it, consults other facts or/and the probabilistic models and it generates a response.
+
+```C#
+new PureFact("UserAge", PureFactType.AboutUser, "How old are you?", phrases.ProcessAge, UIAnswer.Text));
 ```
 A Fact can also accept a function that will construct the question. This is needed because for example a question can vary on the information stored in other facts.
 
