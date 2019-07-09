@@ -1,4 +1,4 @@
-This page is complimentary to the [Architecture](Architecture) page. It discusses some the design principles of KorraAI.
+This page is complimentary to the [Architecture](Architecture) page. It discusses some of the design principles in KorraAI.
 
 ## Why Bayesian networks?
 
