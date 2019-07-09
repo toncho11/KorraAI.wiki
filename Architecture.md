@@ -127,10 +127,13 @@ Another behavior pattern is surprise. It can be modeled by a Bayesian network wh
 ## Timelines
 Because we have chosen to sample and buffer the interactions for example from the Main distribution, this creates a projected timeline. This creates problem  
 
-## Adjusting the main distribution and making interactions more human like
+### Handling depleted categories
+
+## Adjusting the main distribution
+
 Usually interactions are generated 
 
-### Handling depleted categories
+## Speech Adaptation / Naturalization 
 
 ## Selection of items inside a category
 
