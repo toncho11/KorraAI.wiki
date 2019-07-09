@@ -122,7 +122,7 @@ More examples can be found in [Probabilistic Examples](Probabilistic Examples)
 
 ## Encoding surprise
 
-Another behavior pattern is surprise. It can be modeled by a Bayesian network where a probability of observed evidence (POE) is used to calculate probability of the information provided by the user. Some inference algorithms are specifically designed for calculating POE. We can design a threshold whether the system should issue a statement expressing a surprise/disbelief or ask explicitly for the correct information. 
+Another behavior pattern is surprise. It can be modeled by a Bayesian network where a probability of observed evidence (POE) is used to calculate probability of the information provided by the user. So for example for a probabilistic we can have the answer of the user and we can infer it also infer it. Some inference algorithms are specifically designed for calculating POE. We can design a threshold whether the system should issue a statement expressing a surprise/disbelief or ask for confirmation.
 
 ## Timelines
 Because we have chosen to sample and buffer the interactions for example from the Main distribution, this creates a projected timeline. This creates problem  
