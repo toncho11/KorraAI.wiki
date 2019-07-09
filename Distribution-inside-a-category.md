@@ -1,61 +1,39 @@
-Once a category is selected from the main distribution, we need to select an item from it.
+Once a category is selected from the main distribution, we need to select an item from it. Some items are tagged. For example some jokes are labeled as "Delayed" or "Mildly offensive". When we start a conversation with a new person usually it takes some time before we get close, so some of the jokes are to be used later in the conversation.
 
 Here are some possibilities: 
 
- * **Uniform** 
+## Uniform
 
 We can simply call the Random class in C#, which by default follows the Uniform distribution
 
- * **Devising in groups with different probability**
+### Combination with or without repetition
+A problem arises when we have a small list of items and a low number of samples taken. We would like to present the items in a random way with repetition. Having a repetition and selecting using the uniform distribution means that the same item can be selected more than once and thus leaving another item never used (or not selected for a long time). Also we would like to show all the items at least once, so the user can be aware that they exist. A strategy can be to first create a combination without repetition and then once the user has seen all, we switch to a combination with repetition. KorraAI provides helper methods for this strategy.
 
-Here we separate the the items in 3 groups. Below we implement the logic that people first need to know the name of the person they are meeting. Next are age and sex. We boost groups 1,2,3 in decreasing order, but that does not mean it is impossible to have items from group 3 or items not included in these groups. We can, but with lower probability.
+### Subgroups with different probabilities
+A group of items can be divided in sub-groups. For example all "Delayed" vs "Non-delayed". Questions such as "What is your name?" or "Where do you come from?" are usually asked in the beginning when people meet for the first time before "Did you watch a movie yesterday?"
 
 ```C#
-private static PureFact GetPureFactAbouUser()
-        {
-            var q = (from pf in PureFacts.GetList()
-                     where pf.Type == PureFactType.AboutUser && pf.IsPlanned == false && pf.IsUsed == false
-                     select pf).ToArray();
+string[] group1 = { "UserName" }; //conversation should start with these
+string[] group2 = { "UserAge", "UserSex" }; //conversation should continue with these
+string[] group3 = { "UserLocation", "UserNationality", "UserIsMarried", "UserHasKids", "UserHasJob" }; 
 
-            if (q.Length > 0)
-            {
-                string[] group1 = { "UserName" }; //conversation should start with these
-                string[] group2 = { "UserAge", "UserSex" }; //conversation should continue with these
-                string[] group3 = { "UserLocation", "UserNationality", "UserIsMarried", "UserHasKids", "UserHasJob" }; //and then with these
+    List<ItemProb<string>> itemProbs = new List<ItemProb<string>>();
 
-                List<ItemProb<string>> itemProbs = new List<ItemProb<string>>();
-
-                //assign probabilities 
-                foreach (PureFact fact in q)
-                {
-                    if (group1.Contains(fact.Name)) //add only 1 item
-                    {
-                        itemProbs.Add(new ItemProb<string>(fact.Name, Prob(0.99)));
-                        break;
-                    }
-                    else
-                    if (group2.Contains(fact.Name))
-                        itemProbs.Add(new ItemProb<string>(fact.Name, Prob(0.9)));
-                    else
-
-                    if (group3.Contains(fact.Name))
-                        itemProbs.Add(new ItemProb<string>(fact.Name, Prob(0.25)));
-
-                    else itemProbs.Add(new ItemProb<string>(fact.Name, Prob(0.05))); //all the other pure facts not in group1 and group 2
-                }
-
-                var pureFactDistF = CategoricalF(itemProbs.ToArray()).Normalize();
-
-                var pureFactDist = pureFactDistF.ToSampleDist();
-
-                var selectionName = pureFactDist.Sample();
-
-                PureFact selectedPureFact = PureFacts.GetFacfByName(selectionName);
-
-                return selectedPureFact;
-            }
-        }
+    //assign probabilities 
+    foreach (PureFact fact in q)
+    {
+          if (group1.Contains(fact.Name)) //GROUP 1 
+             {
+                 itemProbs.Add(new ItemProb<string>(fact.Name, Prob(0.99)));
+                 break; //add only 1 item
+             }
+             else
+             if (group2.Contains(fact.Name)) //GROUP 2
+                 itemProbs.Add(new ItemProb<string>(fact.Name, Prob(0.8)));
+             else
+             if (group3.Contains(fact.Name)) //GROUP 3
+                 itemProbs.Add(new ItemProb<string>(fact.Name, Prob(0.20)));
+             else itemProbs.Add(new ItemProb<string>(fact.Name, Prob(0.06))); //all the other pure facts not in group1 and group 2
+    }
 ```
- * **Permutation + uniform** 
-
-A problem arises when we have a very small number of items n, for example 10. For example we have 10 wallpapers or 10 outfits. And then we have a very low number of samples taken from this set, for example 15. So items can be repeated, but in the same time we want to show all the items to the user. In this case the uniform distribution is not the best, because we will get one sequence, but some samples might not be selected at all for some time. So the user won't be able see some of our best wallpapers. In this case the best strategy is to permutate the items, so the user can see all of them at least one time and then allow for equal chance of selecting anyone except of course the last one selected. 
+As you can see the probabilities 0.99, 0.8, 0.20, 0.06 are assigned to each group. The advantage is that we still leave the possibility of asking a question from group 3, we just make it less probable. And this is done to make the bot less predictable and more human like. 
