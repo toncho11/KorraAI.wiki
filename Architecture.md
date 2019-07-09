@@ -8,14 +8,12 @@ Below is the classification of items, often called "interactions". Each interact
 [[https://github.com/toncho11/KorraAI/blob/master/Images/Items.png]]
 
 ### Pure Facts
-Facts are complex items. Pure Facts stored exact information such as as: age, location, binary responses to questions, etc. 
-Pure facts provide information for either:
-*  the bot
-*  the user
+Facts are complex items. Pure Facts stored exact information such as as: age, location, binary responses to questions, etc. Pure facts are mainly:
 
-Pure facts are currently either:
 *  question about the user
 *  information about the bot
+
+There are a few additional types of pure facts: UIQuestion, JokeQuestion, System.
 
 #### Questions and Answers
 
