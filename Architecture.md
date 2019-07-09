@@ -69,6 +69,8 @@ The following is an example of a initial configuration:
           ChangeVisualAppearance  1.19% #
            ExpressingMentalState  1.19% #
 
+So here the encoded behavior is focused on three categories which will result in: questions that the bot asks the user, information about bot that is to be shared with the user and also the bot will make suggestions such as a new movie to watch. 
+
 The following is a diagram of the interaction loop:
 [[https://github.com/toncho11/KorraAI/blob/master/Images/Architecture.png]]
 
@@ -160,6 +162,10 @@ The bot actor provided by KorraAI can be further adjusted by providing distribut
 *  time between interactions
 *  smiles - how often the bot smiles, for example Normal(12, 3) where mean = 12, variance = 3
 *  timeout of questions
+
+## Memory between sessions
+
+All the items that used, should not be repeated on the next session with the bot. That is not entirely true, it actually depends on the amount of time that has elapsed between the sessions. How good is the human memory, would the human interlocutor will remember the bot's name, age, jokes said by the bot, movie suggestions. These are subject to research. KorraAI saves the already used interactions using the PersistentData class. Bot also plays music these songs are not saved for the next session.  A human can listen to a song more than one time and considering the number of songs available it seems reasonable. On the hand there is an option to activate a condition where if the time between sessions is more than 2 days, then the bot will again present himself: name, age, etc. The elapsed time, what should be re-enabled is a question if design.
 
 ## Supporting several languages
 
