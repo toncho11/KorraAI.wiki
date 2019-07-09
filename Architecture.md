@@ -34,8 +34,10 @@ new PureFact
 Alternatively a Fact can use a function that: receives the user's response, validates it, consults other facts or/and the probabilistic models and it generates a response.
 
 ```C#
-new PureFact("UserAge", PureFactType.AboutUser, "How old are you?", **phrases.ProcessAge**, UIAnswer.Text));
+new PureFact("UserAge", PureFactType.AboutUser, "How old are you?", phrases.ProcessAge, UIAnswer.Text));
 ```
+In the example above this is: "phrases.ProcessAge".
+
 A Fact can also accept a function that will construct the question. This is needed because for example a question can vary on the information stored in other facts.
 
 ### Uncertain Facts
