@@ -129,11 +129,14 @@ Because we have chosen to sample and buffer the interactions for example from th
 
 ### Handling depleted categories
 
-## Adjusting the main distribution
+## Examples of adjusting the main distribution / speech Adaptation
 
-Usually interactions are generated 
+Once the interactions are generated, so additional operations are performed by the "SpeechAdaptation" module in KorraAI.
 
-## Speech Adaptation / Naturalization 
+*  if the name of the user available, the name is used for certain Suggestions "Peter, I suggest going out for a pizza this evening"
+*  adding a distribution where in 1/3 of the cases after a joke the bot makes a pause and it says "That was joke, you got that, right?"
+*  the two interactions are put together "the bot presents his/hers name" and the "bot asks about the user's name". It because this how it happens in real human to human conversation
+*  some interactions are removed in the beginning. For example after the initial greeting it would not be very smart to play a song, this might actually bore the user, who usually has high expectations when starting the bot
 
 ## Selection of items inside a category
 
