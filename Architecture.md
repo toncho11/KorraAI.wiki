@@ -33,6 +33,8 @@ new PureFact
 ```
 Alternatively a Fact can use a function that: receives the user's response, validates it, consults other facts or/and the probabilistic models and it generates a response.
 
+More on how to construct a response that looks natural can be found in [Building a response](Building-a-response).
+
 ```C#
 new PureFact("UserAge", PureFactType.AboutUser, "How old are you?", phrases.ProcessAge, UIAnswer.Text));
 ```
