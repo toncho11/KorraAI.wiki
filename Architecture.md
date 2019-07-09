@@ -157,7 +157,7 @@ All these are already used in KorraAI and can be easily re-used for new bots.
 
 ## Selecting an item inside a category
 
-Please refer to [Distribution inside a category](Distribution inside a category).
+Please refer to [Distribution inside a category](Distribution-inside-a-category).
 
 ## Repeatable questions
 
