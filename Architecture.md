@@ -188,8 +188,8 @@ Alternatively a Fact can use a function that: receives the user's response, vali
 ## Cognitive distributions
 
 The bot actor provided by KorraAI can be further adjusted by providing distributions over:
-*  time between interactions
-*  smiles - how often the bot smiles, for example Normal(12, 3) where mean = 12, variance = 3
+*  time between interactions, for example Normal(4.7, 1) where mean = 12, variance = 3, in seconds
+*  smiles - how often the bot smiles, for example Normal(12, 3) where mean = 12, variance = 3, in seconds
 *  timeout of questions
 
 ## Memory between sessions
