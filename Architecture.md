@@ -124,11 +124,9 @@ More examples can be found in [Probabilistic Examples](Probabilistic Examples)
 
 Another behavior pattern is surprise. It can be modeled by a Bayesian network where a probability of observed evidence (POE) is used to calculate probability of the information provided by the user. So for example for a probabilistic we can have the answer of the user and we can infer it also infer it. Some inference algorithms are specifically designed for calculating POE. We can design a threshold whether the system should issue a statement expressing a surprise/disbelief or ask for confirmation.
 
-## Timelines
+## Handling depleted categories
 
-Because we have chosen to sample and buffer the interactions in advance for example from the Main distribution, this creates a projected timeline. This is usually solved by regularly re-sampling once new information or new information is available. Still 
-
-### Handling depleted categories
+While performing sampling from par example the Main distribution we can run out items for specific category. In this case a solution is to for example set the probability of this category to 0 and continue the sampling. Unfortunately that creates a problem because after normalization the probability that was before taken by the depleted category will now go proportionally to the other categories that still have items. While this sounds logical it also creates a problem. Increasing the probability of a certain category might be unwanted. KorraAI provides a place, a C# method to handle these situations. A solution is to provide new probabilities for each category once a depleted category is detected. This might be difficult to encode and manage. Another solution is to set some categories to be fixed while others are allowed to shrink or expand in therms of probability. This means that the normalization is applied to only the categories that are allowed to shrink and expand and not on all categories which the current default.
 
 ## Examples of adjusting the main distribution and speech adaptation
 
