@@ -17,6 +17,8 @@ Pure facts are currently either:
 *  question about the user
 *  information about the bot
 
+#### Questions and Answers
+
 Facts which can contain: a positive response, negative or acknowledgement. In KorraAI often responses are generated using a distribution over several main phrases and each part of the text can also follow a distribution. This is done to avoid repeating the same phrase each time (especially if it is a question that can be asked several times)
 
 ```C#
