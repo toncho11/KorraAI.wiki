@@ -86,15 +86,15 @@ A single state can be modeled using the Bernoulli distribution.
 ```C#
 public static FiniteDist<bool> InAGoodMood = BernoulliF(Prob(0.6)); //tuned by a natural question
 ```
-0.6 is the required parameter of the Bernoulli distribution where 0.6 is probability of the user interacting with bot being tired.
+0.6 is the required parameter of the Bernoulli distribution where 0.6 is probability of the user who interacting with bot being tired.
 
-### Probabilistic inference
+### Bayesian networks
 
 We are using Probabilistic Programming (PP) to encode Bayesian networks.
-This is the Bayesian network:
+Let's have a Bayesian network:
 [[https://github.com/toncho11/KorraAI/blob/master/Images/JokeTellingRate.png]]
 
-It includes three probabilistic variables. A bot designer can set the probabilistic variables himself with some  a prior knowledge and adjust them alter using a connected fact that will ask the user a natural question that will be translated to the parameters of type of probabilistic variable used.   
+It includes three probabilistic variables. This is the equivalent C# probabilistic code.   
 ```C#
 private static Func<bool, bool, Prob> TellJokeProb = (likesJoke, inGoodMood) => //used below in "TellJoke"
             {
@@ -109,8 +109,9 @@ public static FiniteDist<bool> TellJoke =
             from joke in BernoulliF(TellJokeProb(like, mood))
             select joke;
 ```
-Bayesian network is a compact model that allows us to ask questions for each one of the variables, no matter the direction of causality.
-PP has these advantages:
+A bot designer can set the probabilistic variables himself with some prior knowledge and adjust them alter using a connected fact that will ask the user a natural question that will be translated to the parameters of type of probabilistic variable used. Bayesian network is a compact model that allows us to ask questions for each one of the variables, no matter the direction of causality.
+
+### Note on Probabilistic programming (PP)
 
 *  Inference and modelling are completely separate; we can define models without caring how we're going to do inference 
 *  Probabilistic inference is built-in and its intrinsic remain hidden 
@@ -119,11 +120,13 @@ PP has these advantages:
 
 Here we are using the [Probabilistic Programming library](https://github.com/joashc/csharp-probability-monad) that uses C# as base language. This library calculates an exact solution and it uses the three rules of probabilistic reference: the chain rule, the total probability rule (the law of total probability) and the Bayes’ rule. For complex Bayes networks with more dependencies and a large number of variables an exact factored or sampling algorithm should be used such as Variable Elimination and Importance Sampling.
 
-More examples can be found in [Probabilistic Examples](Probabilistic Examples)
+KorraAI uses a single programming language C# for all generic code, bot control and probabilistic programming. Sometimes this is not the case and incorporating several programming languages in one project leads to many problems. 
+
+More examples can be found in [Probabilistic Examples](Probabilistic-Examples).
 
 ## Encoding surprise
 
-Another behavior pattern is surprise. It can be modeled by a Bayesian network where a probability of observed evidence (POE) is used to calculate probability of the information provided by the user. So for example for a probabilistic we can have the answer of the user and we can infer it also infer it. Some inference algorithms are specifically designed for calculating POE. We can design a threshold whether the system should issue a statement expressing a surprise/disbelief or ask for confirmation.
+Another behavior pattern is surprise. It can be modeled by a Bayesian network where a probability of observed evidence (POE) is used to calculate the probability of the information provided by the user. We can have directly the answer of the user and we can also infer it from a model, a Bayesian network. Some inference algorithms are specifically designed for calculating POE. We can design a threshold whether the system should issue a statement expressing a surprise/disbelief or ask for confirmation.
 
 ## Handling depleted categories
 
