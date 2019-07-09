@@ -31,10 +31,10 @@ A Fact can also accept a function that will construct the question. This is need
 ### Uncertain Facts
 The Uncertain Fact type stores variable information. Examples are: the user being tired, sleepy, in a good mood etc. The level of uncertainty is always defined in [0..1]. 
 An Uncertain Fact can also be linked to:
-*  bot
-*  user
+*  the bot
+*  the user
 
-An uncertain fact is always linked to probabilistic variable that stores the uncertainty. It usally has 3 predefined answers and each one corresponds to a predefined probability. 
+An uncertain fact is always linked to a probabilistic variable that stores the uncertainty. It usally has 3 predefined answers and each one corresponds to a predefined probability. 
 
 ```C#
 new UncertainFact("UserIsTired", 
@@ -47,11 +47,11 @@ new UncertainFact("UserIsTired",
 ```
 
 ### Non-Facts
-Non-facts are items that usually contain just a text such as: joke, sport recommendation, music suggestion, etc. It can be also non-verbal, for example the bot might change clothes. 
+Non-facts are items that usually contain just a text such as: joke, sport recommendation, music suggestion, etc. It can be also non-verbal, for example the list of outfits the bot can choose from.
 
 ## Interaction loop and Main distribution
 
-We can describe the actions performed by humans with a probabilistic distribution. When we wake up we are mostly hungry, so interactions related to food are more likely. After work interactions related to amusement more likely. So a bot can act accordingly. For example a bot can start offering more food suggestions in the morning, at noon and in the evening compared to when it is not the time for eating. This is equivalent to sampling from several categories and increasing the probability of "Food suggestions" around the times when a person eats. We can have several categories and we can increase or decrease the probability of taking a sample (an item, an interaction) depending on the communication with the user, the time of the day, time elapsed etc. In another example we can increase the "Suggestions" category after 10 minutes of communication. We name a "Main distribution" the top distribution that governs the principal categories used to model the bot.
+We can describe the actions performed by humans with a probabilistic distribution. When we wake up we are mostly hungry, so interactions related to food are more likely. After work interactions related to amusement are also more likely. So a bot can act accordingly. For example the bot can start offering more food suggestions in the morning, at noon and in the evening compared to when it is not the time for eating. This is equivalent to sampling from several categories and increasing the probability of "Food suggestions" around the times when the user eats. We can have several categories and we can increase or decrease the probability of taking a sample (an item, an interaction) depending on the communication with the user, the time of the day, time elapsed etc. In another example we can increase the "Suggestions" category after 10 minutes of communication. We name a "Main distribution" the top distribution that governs the principal categories used to model the bot.
 
 Currently encoded categories:
 
@@ -63,7 +63,7 @@ Currently encoded categories:
            ExpressingMentalState  Ex. "I am definitely in a good mood today!", how much happy can vary
 
 For each category a probability can be assigned depending on the behavior we want to encode. 
-The following is an example of a initial configuration:
+The following is an example of an initial configuration:
 
                   MakeSuggestion  37.5% #####################################
          AskUncertanFactQuestion  0.791% 
@@ -72,14 +72,12 @@ The following is an example of a initial configuration:
           ChangeVisualAppearance  1.19% #
            ExpressingMentalState  1.19% #
 
-So here the encoded behavior is focused on three categories which will result in: questions that the bot asks the user, information about bot that is to be shared with the user and also the bot will make suggestions such as a new movie to watch. 
+So here the encoded behavior is focused on three categories which will result in: questions that the bot asks the user, information about bot that is to be shared with the user and also the bot will make  a lot of suggestions (for example  new movie to watch). 
 
 The following is a diagram of the interaction loop:
 [[https://github.com/toncho11/KorraAI/blob/master/Images/Architecture.png]]
 
-Once the bot is started it loads a list of its categories, probabilities for each category, items for each category. Next it builds the "Main distribution" and it samples 100 items to be used in interacting with the user. Re-sampling is an expensive operation so a certain delay is encoded. Every change in the probabilistic model can request a re-sampling. So a check is performed every 5 minutes and if such a requested is made, re-sampling is performed. 
-
-Next you should continue with the [Tutorial](Tutorial).
+Once the bot is started it loads a list of its categories, probabilities for each category, items for each category. Next it builds the "Main distribution" and it samples 100 items to be used in interacting with the user. Re-sampling is an expensive operation so a certain delay is encoded between each re-sampling. Every change in the probabilistic model can request a re-sampling. So a check is performed every 5 minutes and if such a requested is made, the re-sampling is performed. 
 
 ## How to store uncertain information
 
@@ -202,3 +200,4 @@ All the items that used, should not be repeated on the next session with the bot
 
 The provided example Joi is encoded in English which means that the items in each category are in English. KorraAI can speak in another language and this has already been done to some degree for French and Japanese.
 
+Next you should continue with the [Tutorial](Tutorial).
