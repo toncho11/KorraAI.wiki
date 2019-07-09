@@ -22,18 +22,16 @@ Pure facts are currently either:
 Facts can contain: a positive response, negative or acknowledgement. In KorraAI often responses are generated using a distribution over several main phrases and each part of the text can also follow a distribution. This is done to avoid repeating the same phrase each time (especially if it is a question that can be asked several times)
 
 ```C#
-            PureFacts.AddPureFact(new PureFact("UserLikesBoss", PureFactType.JokeQuestion, "Do you like your boss?", new string[] { phrases.Yes(), phrases.No() }, "", UIAnswer.Binary,
-                "Seriously? Lucky you.",
-                "You need to hack and land one of these self-driving cars in the living room of your boss. They will put the blame on the autopilot!"
-                ));
+PureFacts.AddPureFact(new PureFact("UserAge", PureFactType.AboutUser, "How old are you?", phrases.ProcessAge, UIAnswer.Text));
 ```
-
 Alternatively a Fact can use a function that: receives the user's response, validates it, consults other facts or/and the probabilistic models and it generates a response.
 ```C#
-      PureFacts.AddPureFact(new PureFact("UserLikesBoss", PureFactType.JokeQuestion, "Do you like your boss?", new string[] { phrases.Yes(), phrases.No() }, "", UIAnswer.Binary,
-            "Seriously? Lucky you.",
-            "I do not believe you!"
-          ));
+PureFacts.AddPureFact(new PureFact
+  ("UserLikesBoss", PureFactType.JokeQuestion, "Do you like your boss?", new string[] { phrases.Yes(), phrases.No() }, "", UIAnswer.Binary,
+   "Seriously? Lucky you.",
+   "I do not believe you!"
+   )
+);
 ```
 A Fact can also accept a function that will construct the question. This is needed because for example a question can vary on the information stored in other facts.
 
