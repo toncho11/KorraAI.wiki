@@ -10,8 +10,8 @@ Below is the classification of items, often called "interactions". Each interact
 ### Pure Facts
 Facts are complex items. Pure Facts stored exact information such as as: age, location, binary responses to questions, etc. 
 Pure facts provide information for either:
-*  bot
-*  user
+*  the bot
+*  the user
 
 Pure facts are currently either:
 *  question about the user
