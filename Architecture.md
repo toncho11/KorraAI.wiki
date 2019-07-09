@@ -62,12 +62,12 @@ Currently encoded categories:
 For each category a probability can be assigned depending on the behavior we want to encode. 
 The following is an example of a initial configuration:
 
-              MakeSuggestion  37.5% #####################################
-     AskUncertanFactQuestion 0.791% 
-AskPureFactQuestionAboutUser  27.7% ###########################
-   SharePureFactInfoAboutBot  31.6% ###############################
-      ChangeVisualAppearance  1.19% #
-       ExpressingMentalState  1.19% #
+                  MakeSuggestion  37.5% #####################################
+         AskUncertanFactQuestion  0.791% 
+    AskPureFactQuestionAboutUser  27.7% ###########################
+       SharePureFactInfoAboutBot  31.6% ###############################
+          ChangeVisualAppearance  1.19% #
+           ExpressingMentalState  1.19% #
 
 The following is a diagram of the interaction loop:
 [[https://github.com/toncho11/KorraAI/blob/master/Images/Architecture.png]]
