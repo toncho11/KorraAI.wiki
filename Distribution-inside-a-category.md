@@ -6,10 +6,10 @@ Here are some possibilities to select an item:
 
 We can simply call the Random class in C#, which by default follows the Uniform distribution.
 
-### Combination with or without repetition
+## Combination with or without repetition
 A problem arises when we have a small list of items and a low number of samples taken. We would like to present the items in a random way with repetition. Having a repetition and selecting using the uniform distribution means that the same item can be selected more than once and thus leaving another item never used (or not selected for a long time). Also we would like to show all the items at least once, so the user can be aware that they exist. A strategy can be to first create a combination without repetition and then once the user has seen all, we switch to a combination with repetition. KorraAI provides helper methods for this strategy.
 
-### Subgroups with different probabilities
+## Subgroups with different probabilities
 A group of items can be divided in sub-groups. For example all "Delayed" vs "Non-delayed". Questions such as "What is your name?" or "Where do you come from?" are usually asked in the beginning when people meet for the first time before "Did you watch a movie yesterday?"
 
 ```C#
