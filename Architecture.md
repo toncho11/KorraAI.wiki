@@ -17,13 +17,14 @@ Pure facts are currently either:
 *  question about the user
 *  information about the bot
 
-When in the form of a question about the user there are two possibilities for reaction:
-*  predefined positive and negative reaction to the user's response
-*  functions that analyse the answer and respond
+Facts which can contain: a positive response, negative or acknowledgement. In KorraAI often responses are generated using a distribution over several main phrases and each part of the text can also follow a distribution. This is done to avoid repeating the same phrase each time (especially if it is a question that can be asked several times)
 
 ```C#
 new PureFact("UserAge", PureFactType.AboutUser, "How old are you?", phrases.ProcessAge, UIAnswer.Text));
 ```
+
+Alternatively a Fact can use a function that: receives the user's response, validates it, consults other facts or/and the probabilistic models and it generates a response. 
+A Fact can also accept a function that will construct the question. This is needed because for example a question can vary on the information stored in other facts.
 
 ### Uncertain Facts
 The Uncertain Fact type stores variable information. Examples are: the user being tired, sleepy, in a good mood etc. The level of uncertainty is always defined in [0..1]. 
@@ -183,15 +184,6 @@ These are questions usually that contain uncertain information and state describ
 ## Questions and response handling 
 
 Facts are responsible for asking questions and reacting to the user's responses.
-
-### Predefined texts
-
-Facts which can contain: a positive response, negative or acknowledgement. In KorraAI often responses are generated using a distribution over several main phrases and each part of the text can also follow a distribution. This is done to avoid repeating the same phrase each time (especially if it is a question that can be asked several times)
-
-### Functions (including validation)
-
-Alternatively a Fact can use a function that: receives the user's response, validates it, consults other facts or/and the probabilistic models and it generates a response. 
-A Fact can also accept a function that will construct the question. This is needed because for example a question can vary on the information stored in other facts.
 
 ## Cognitive distributions
 
