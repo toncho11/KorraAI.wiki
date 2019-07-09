@@ -108,7 +108,7 @@ We are using Probabilistic Programming (PP) to encode Bayesian networks.
 Let's have a Bayesian network:
 [[https://github.com/toncho11/KorraAI/blob/master/Images/JokeTellingRate.png]]
 
-It includes three probabilistic variables. This is the equivalent C# probabilistic code.   
+It includes three probabilistic variables. This is the equivalent C# probabilistic code:   
 ```C#
 private static Func<bool, bool, Prob> TellJokeProb = (likesJoke, inGoodMood) => //used below in "TellJoke"
             {
