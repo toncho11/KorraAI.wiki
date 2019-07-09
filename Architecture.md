@@ -167,6 +167,8 @@ string[] group3 = { "UserLocation", "UserNationality", "UserIsMarried", "UserHas
              else itemProbs.Add(new ItemProb<string>(fact.Name, Prob(0.06))); //all the other pure facts not in group1 and group 2
     }
 ```
+As you can see the probabilities 0.99, 0.8, 0.20, 0.06 are assigned to each group. The advantage is that we still leave the possibility of asking a question from group 3 fro example, we just make it less probable. And this is done to make the bot less predictable and more human like.  
+  
 ## Repeatable questions
 
 These are questions usually that contain uncertain information and state described by them can change over time. A distribution can say that a repeatable question "Are you tired" should be asked no sooner than 30 minutes.
