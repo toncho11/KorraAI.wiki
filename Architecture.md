@@ -28,7 +28,9 @@ Alternatively a Fact can use a function that: receives the user's response, vali
 
 ```C#
 new PureFact
-   ("UserLikesBoss", PureFactType.JokeQuestion, "Do you like your boss?", new string[] { phrases.Yes(), phrases.No() }, "", UIAnswer.Binary,
+   ("UserLikesBoss", PureFactType.JokeQuestion, "Do you like your boss?", 
+    new string[] { phrases.Yes(), phrases.No() }, "", 
+    UIAnswer.Binary,
     "Seriously? Lucky you.",
     "I do not believe you!"
    )
