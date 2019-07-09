@@ -182,7 +182,7 @@ As you can see the probabilities 0.99, 0.8, 0.20, 0.06 are assigned to each grou
 
 These are questions usually that contain uncertain information and state described by them can change over time. A distribution can say that a repeatable question "Are you tired" should be asked no sooner than 30 minutes.
 
-## Response handling
+## Questions and response handling 
 
 Facts are responsible for asking questions and reacting to the user's responses.
 
@@ -193,6 +193,7 @@ Facts which can contain: a positive response, negative or acknowledgement. In Ko
 ### Functions (including validation)
 
 Alternatively a Fact can use a function that: receives the user's response, validates it, consults other facts or/and the probabilistic models and it generates a response. 
+A Fact can also accept a function that will construct the question. This is needed because for example a question can vary on the information stored in other facts.
 
 ## Cognitive distributions
 
