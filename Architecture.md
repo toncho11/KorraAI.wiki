@@ -125,11 +125,12 @@ More examples can be found in [Probabilistic Examples](Probabilistic Examples)
 Another behavior pattern is surprise. It can be modeled by a Bayesian network where a probability of observed evidence (POE) is used to calculate probability of the information provided by the user. So for example for a probabilistic we can have the answer of the user and we can infer it also infer it. Some inference algorithms are specifically designed for calculating POE. We can design a threshold whether the system should issue a statement expressing a surprise/disbelief or ask for confirmation.
 
 ## Timelines
+
 Because we have chosen to sample and buffer the interactions for example from the Main distribution, this creates a projected timeline. This creates problem  
 
 ### Handling depleted categories
 
-## Examples of adjusting the main distribution / speech Adaptation
+## Examples of adjusting the main distribution and speech adaptation
 
 Once the interactions are generated, so additional operations are performed by the "SpeechAdaptation" module in KorraAI.
 
@@ -137,6 +138,8 @@ Once the interactions are generated, so additional operations are performed by t
 *  adding a distribution where in 1/3 of the cases after a joke the bot makes a pause and it says "That was joke, you got that, right?"
 *  the two interactions are put together "the bot presents his/hers name" and the "bot asks about the user's name". It because this how it happens in real human to human conversation
 *  some interactions are removed in the beginning. For example after the initial greeting it would not be very smart to play a song, this might actually bore the user, who usually has high expectations when starting the bot
+
+All these are already used in KorraAI.
 
 ## Selection of items inside a category
 
