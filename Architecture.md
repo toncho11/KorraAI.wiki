@@ -13,7 +13,7 @@ Facts are complex items. Pure Facts stored exact information such as as: age, lo
 *  question about the user
 *  information about the bot
 
-There are a few additional types of pure facts: UIQuestion, JokeQuestion, System.
+There are also a few additional types of pure facts: UIQuestion, JokeQuestion, System.
 
 #### Questions and Answers
 
