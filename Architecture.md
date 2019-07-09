@@ -48,7 +48,7 @@ Non-facts are items that usually contain just a text such as: joke, sport recomm
 
 ## Interaction loop and Main distribution
 
-We can describe the actions performed by humans with a probabilistic distribution. When we wake up we are mostly hungry, so interactions related to food are more likely. After work interactions related to amusement more likely. So a bot can act accordingly. For example a bot can start offering more food suggestions in the morning, at noon and in the evening compared to when it is not the time we human seat. This is equivalent to sampling from several categories and increasing the probability of "Food suggestions" around the times when a person eats. We can have several categories and we can increase or decrease the probability of taking a sample (an item, an interaction) depending on the communication with the user, the time of the day, time elapsed etc. We name a "Main distribution" the top distribution that governs the principal categories used to model the bot.
+We can describe the actions performed by humans with a probabilistic distribution. When we wake up we are mostly hungry, so interactions related to food are more likely. After work interactions related to amusement more likely. So a bot can act accordingly. For example a bot can start offering more food suggestions in the morning, at noon and in the evening compared to when it is not the time for eating. This is equivalent to sampling from several categories and increasing the probability of "Food suggestions" around the times when a person eats. We can have several categories and we can increase or decrease the probability of taking a sample (an item, an interaction) depending on the communication with the user, the time of the day, time elapsed etc. In another example we can increase the "Suggestions" category after 10 minutes of communication. We name a "Main distribution" the top distribution that governs the principal categories used to model the bot.
 
 Currently encoded categories:
 
@@ -74,7 +74,7 @@ So here the encoded behavior is focused on three categories which will result in
 The following is a diagram of the interaction loop:
 [[https://github.com/toncho11/KorraAI/blob/master/Images/Architecture.png]]
 
-Once the bot is started it loads a list of its categories, probabilities for each category, items for each category. Next it builds the "Main distribution" and it samples 100 items to be used in interacting with the user. Re-sampling is an expensive operation so a certain delay is encoded. Every change in the probabilistic model can request a re-sampling. So a check is performed every 5 minutes and if such a requested is made, re-sampling is performed.
+Once the bot is started it loads a list of its categories, probabilities for each category, items for each category. Next it builds the "Main distribution" and it samples 100 items to be used in interacting with the user. Re-sampling is an expensive operation so a certain delay is encoded. Every change in the probabilistic model can request a re-sampling. So a check is performed every 5 minutes and if such a requested is made, re-sampling is performed. 
 
 Next you should continue with the [Tutorial](Tutorial).
 
