@@ -19,7 +19,7 @@ Pure facts are currently either:
 
 #### Questions and Answers
 
-Facts can contain: a positive response, negative or acknowledgement. In KorraAI often responses are generated using a distribution over several main phrases and each part of the text can also follow a distribution. This is done to avoid repeating the same phrase each time (especially if it is a question that can be asked several times)
+Facts can contain: a positive response, negative or acknowledgement.
 
 ```C#
 new PureFact("UserAge", PureFactType.AboutUser, "How old are you?", phrases.ProcessAge, UIAnswer.Text));
