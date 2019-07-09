@@ -146,7 +146,7 @@ While performing sampling from par example the Main distribution we can run out 
 
 ## Examples of adjusting the main distribution and speech adaptation
 
-Once the interactions are generated additional operations are performed by the "SpeechAdaptation" module in KorraAI.
+Once the interactions are generated additional operations are performed by the "SpeechAdaptation" module in KorraAI:
 
 *  if the name of the user is available, the name is used for certain Suggestions "**Peter**, I suggest going out for a pizza this evening"
 *  adding a distribution where in 1/3 of the cases after a joke the bot makes a pause and it says "That was joke, you got that, right?".
