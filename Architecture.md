@@ -153,46 +153,12 @@ Once the interactions are generated additional operations are performed by the "
 *  two interactions are always put together "the bot presents his/hers name" and the "bot asks about the user's name". It is because this is how it happens in real human to human conversation
 *  some interactions are removed in the beginning. For example after the initial greeting it would not be very smart to play a song, this might actually bore the user, who usually has high expectations when the user starts the interaction with the bot
 
-All these are already used in KorraAI and can be easily re-used for new bots.
+All these are already used in KorraAI and can be easily re-used for new bots. 
 
-## Selection of items inside a category
+## Selecting an item inside a category
 
-### Explicitly tagging items
+Please refer to [Distribution inside a category](Distribution inside a category).
 
-For example some jokes are labeled as "Delayed" or "Mildly offensive". When we start a conversation with a new person usually it takes some time before we get close, so some of the jokes are to be used later in the conversation.
-
-### Combination with or without repetition
-A problem arises when we have a small list of items and a low number of samples taken. We would like to present the items in a random way with repetition. Having a repetition means that the same item can be selected more than once and thus leaving another item never used (or not selected for a long time). Also we would like to show all the items at least once, so the user can be aware that they exist. A strategy can be to first create a combination without repetition and then once the user has seen all, we switch to a combination with repetition. KorraAI provides helper methods for this strategy.
-
-### Subgroups with different probabilities
-A group of items can be divided in sub-groups. For example all "Delayed" vs "Non-delayed". Questions such as "What is your name?" or "Where do you come from?" are usually asked in the beginning when people meet for the first time before "Did you watch a movie yesterday?"
-
-```C#
-string[] group1 = { "UserName" }; //conversation should start with these
-string[] group2 = { "UserAge", "UserSex" }; //conversation should continue with these
-string[] group3 = { "UserLocation", "UserNationality", "UserIsMarried", "UserHasKids", "UserHasJob" }; 
-
-    List<ItemProb<string>> itemProbs = new List<ItemProb<string>>();
-
-    //assign probabilities 
-    foreach (PureFact fact in q)
-    {
-          if (group1.Contains(fact.Name)) //GROUP 1 
-             {
-                 itemProbs.Add(new ItemProb<string>(fact.Name, Prob(0.99)));
-                 break; //add only 1 item
-             }
-             else
-             if (group2.Contains(fact.Name)) //GROUP 2
-                 itemProbs.Add(new ItemProb<string>(fact.Name, Prob(0.8)));
-             else
-             if (group3.Contains(fact.Name)) //GROUP 3
-                 itemProbs.Add(new ItemProb<string>(fact.Name, Prob(0.20)));
-             else itemProbs.Add(new ItemProb<string>(fact.Name, Prob(0.06))); //all the other pure facts not in group1 and group 2
-    }
-```
-As you can see the probabilities 0.99, 0.8, 0.20, 0.06 are assigned to each group. The advantage is that we still leave the possibility of asking a question from group 3, we just make it less probable. And this is done to make the bot less predictable and more human like.  
-  
 ## Repeatable questions
 
 These are questions usually that are related to uncertain information or state. Certain states can change over time. A distribution can say that a repeatable question "Are you tired" should be asked no sooner than 30 minutes.
