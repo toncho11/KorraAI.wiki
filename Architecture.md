@@ -57,6 +57,7 @@ new UncertainFact("UserIsTired",
                    UIAnswer.MultiAnswer
                  ));
 ```
+In this example the probabilistic variable ProbVariables.User.Tired already exists and as the name says it is a characteristic of the user.
 
 ### Non-Facts
 Non-facts are items that usually contain just a text such as: joke, sport recommendation, music suggestion, etc. It can be also non-verbal, for example the list of outfits the bot can choose from.
