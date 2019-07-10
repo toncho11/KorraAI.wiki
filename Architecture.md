@@ -87,7 +87,7 @@ The following is an example of an initial configuration:
 
 So here the encoded behavior is focused on three categories which will result in: questions that the bot asks the user, information about bot that is to be shared with the user and also the bot will make  a lot of suggestions (for example  new movie to watch). 
 
-We can have several categories and we can increase or decrease the probability of taking a sample (an item, an interaction) depending on the communication with the user, the time of the day, time elapsed etc. In another example we can increase the "Suggestions" category after 10 minutes of communication. We name a "Main distribution" the top distribution that governs the principal categories used to model the bot.
+We can have several categories and we can increase or decrease the probability of taking a sample (an item, an interaction) depending on the communication with the user, the time of the day, time elapsed etc. In another example we can increase the "Suggestions" category after 10 minutes of communication. We name "Main distribution" the top distribution that governs the principal categories used to model the bot.
 
 The following is a diagram of the interaction loop:
 [[https://github.com/toncho11/KorraAI/blob/master/Images/Architecture.png]]
