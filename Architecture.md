@@ -21,11 +21,11 @@ Facts can contain: a positive response, negative or acknowledgement.
 
 ```C#
 new PureFact
-   ("UserLikesBoss", PureFactType.JokeQuestion, "Do you like your boss?", 
+   ("UserLikesBoss", PureFactType.AboutUser, "Do you like your boss?", 
     new string[] { phrases.Yes(), phrases.No() }, "", 
     UIAnswer.Binary,
-    "Seriously? Lucky you.",
-    "I do not believe you!"
+    "Seriously? Lucky you.", //user's response is "yes"
+    "True. Nobody likes his boss!"  //user's response is "no"
    )
 );
 ```
