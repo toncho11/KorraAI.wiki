@@ -64,7 +64,9 @@ Non-facts are items that usually contain just a text such as: joke, sport recomm
 
 ## Interaction loop and Main distribution
 
-We can describe the actions performed by humans with a probabilistic distribution. When we wake up we are mostly hungry, so interactions related to food are more likely. After work interactions related to amusement are also more likely. So a bot can act accordingly. For example the bot can start offering more food suggestions in the morning, at noon and in the evening compared to when it is not the time for eating. This is equivalent to sampling from several categories and increasing the probability of "Food suggestions" around the times when the user eats. We can have several categories and we can increase or decrease the probability of taking a sample (an item, an interaction) depending on the communication with the user, the time of the day, time elapsed etc. In another example we can increase the "Suggestions" category after 10 minutes of communication. We name a "Main distribution" the top distribution that governs the principal categories used to model the bot.
+We can describe the actions performed by humans with a probabilistic distribution. When we wake up we are mostly hungry, so interactions related to food are more likely. After work interactions related to amusement are also more likely. So a bot can act accordingly. For example the bot can start offering more food suggestions in the morning, at noon and in the evening compared to when it is not the time for eating. This is equivalent to sampling from several categories and increasing the probability of "Food suggestions" around the times when the user eats. 
+
+We can have several categories and we can increase or decrease the probability of taking a sample (an item, an interaction) depending on the communication with the user, the time of the day, time elapsed etc. In another example we can increase the "Suggestions" category after 10 minutes of communication. We name a "Main distribution" the top distribution that governs the principal categories used to model the bot.
 
 Currently encoded categories with example items (interactions):
 
