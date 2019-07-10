@@ -31,14 +31,14 @@ new PureFact
 ```
 Alternatively a Fact can use a function that: receives the user's response, validates it, consults other facts or/and the probabilistic models and it generates a response.
 
-More on how to construct a response that looks natural can be found in [Building a response](Building-a-response).
-
 ```C#
 new PureFact("UserAge", PureFactType.AboutUser, "How old are you?", phrases.ProcessAge, UIAnswer.Text));
 ```
 In the example above this is: phrases.ProcessAge.
 
 A Fact can also accept a function that will construct the question. This is needed because for example a question can vary on the information stored in other facts.
+
+More on how to construct a response that looks natural can be found in [Building a response](Building-a-response).
 
 ### Uncertain Facts
 The Uncertain Fact type stores variable information. Examples are: the user being tired, sleepy, in a good mood etc. The level of uncertainty is always defined in [0..1]. 
