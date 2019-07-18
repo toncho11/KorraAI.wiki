@@ -173,6 +173,8 @@ The bot actor appearance provided by KorraAI can be further adjusted by providin
 *  smiles - how often the bot smiles, for example Normal(12, 3) where mean = 12, variance = 3, in seconds
 *  timeout of questions
 
+We can also improve things by making a difference between a new interaction and an interaction that is a reaction to the user's response. A reaction is one of the three "StatementOnPositiveResponse", "StatementOnNegativeResponse" or "Acknowledgement". In this case we can choose to decrease the time between interactions to another distribution for example Uniform(0.3,0.8) seconds in believing that reactions are usually faster then starting a completely new topic. 
+
 ## Memory between sessions
 
 All the items that are used, should not be repeated on the next session with the bot. That is not entirely true, it actually depends on the amount of time that has elapsed between the sessions and how good is the human memory. Would the human interlocutor remember the bot's name, age, jokes said by the bot from the previous session? These are subject to research. KorraAI saves the already used interactions using the PersistentData class. The bot also plays music, but songs are not saved for the next session. A human can listen to a song more than one time and considering the number of songs available it seems reasonable. On the hand in KorraAI there is an option to activate a condition where if the time between sessions is more than 2 days, then the bot will again present himself: name, age, etc. Indeed what should be re-enabled is a question of design.
