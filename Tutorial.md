@@ -73,9 +73,9 @@ Please check the [Probabilistic Examples](Probabilistic-Examples) page. Probabil
 ## 6. Adjust cognitive distributions provided by KorraAI
 
 The KorraAI bot framework gives control over events related to the appearance of the bot as well as certain timings events. The following are currently supplied to the bot designer.
-
+```C#
     // Returns the pause (time interval) between two interactions (of any type)
-    // Example: Normal distribution (4.7, 1)
+    // Example: Normal distribution (3.7, 0.25)
     float GetNextInteactionPause();
 
     // Returns the pause (time interval) between two smiles
@@ -92,8 +92,37 @@ The KorraAI bot framework gives control over events related to the appearance of
 
     // Returns the next clothing outfit following a distribution or specific logic
     int GetNextOutfit(int[] activeOutfitsIndexes, int lastOutfitUsed);
+```
+Let's take a look at:  GetNextInteactionPause(). Using it we can reduce the time between interactions, but not by a fixed amount. GetNextInteactionPause() uses the (ex. Normal(m,n) distribution) and the pauses between interactions are centered for example around mean = 2.1 seconds and variance = 1. So we can reduce the mean in order to decrease the time between two interactions. 
 
-Let's take a look at:  GetNextInteactionPause(). Using it we can reduce the time between interactions, but not by a fixed amount. GetNextInteactionPause() uses the (ex. Normal(m,n) distribution) and the pauses between interactions are centered for example around mean = 2.1 seconds and variance = 1. So we can reduce the mean in order to decrease the time between two interactions.  
+And here is the full source code:
+```C#
+float IDistributions.GetNextInteactionPause(CommItem? prev, CommItem? next, bool isReacting)
+{
+    if (!isReacting)
+    {
+        if (allInteractionPauses.Count == 0)
+        {
+            var normalDist = from seconds in Normal(3.7, 0.25) //default 4.7, 1
+                                select seconds;
+
+            for (var i = 0; i < 101; i++)
+            {
+                float value = (float)normalDist.Sample(); //sampling
+                allInteractionPauses.Enqueue(value);
+            }
+        }
+
+        return allInteractionPauses.Dequeue();
+    }
+    else //if it is a response, we try to react quickly in the range of [0.3-0.5] seconds
+    {
+        float value = pauseUniformAfterReaction.Next(3, 6) / 10f;
+        return value;
+    }
+}
+```
+In the above example we encode Normal distribution between unrelated interactions and a Uniform when the bot is reacting to the user's response. It is amused that in the later the pause time should be shorter.
 
 Although the Normal distribution (as well Uniform) is continuous, but there are ways to sample (or rather generate) a discrete value from it. Another aspect is that the theory of probability distribution works only when we are using a rather large amount of samples. If we have a low amount of items and a low number of samples we might want to put an extra effort in order to achieve a desired cognitive effect. 
 
