@@ -172,7 +172,7 @@ The bot actor appearance provided by KorraAI can be further adjusted by providin
 *  time between interactions, for example Normal(3.7, 0.25) where mean = 3.7, variance = 0.25, in seconds
 *  smiles - how often the bot smiles, for example Normal(12, 3) where mean = 12, variance = 3, in seconds
 *  timeout of questions, for example Normal(25, 4) where mean = 25, variance = 4, in seconds
-*  time the bot's eyes stay focused on user after started talking, Normal(7, 1.2) where mean = 7, variance = 1.2, in seconds
+*  time the bot's eyes stay focused on the user after started talking, Normal(7, 1.2) where mean = 7, variance = 1.2, in seconds
 
 We can also improve things by making a difference between a new interaction and an interaction that is a reaction to the user's response. A reaction is one of the three "PositiveResponse", "NegativeResponse" or "Acknowledgement". In this case we can choose to decrease the time between interactions to another distribution for example Uniform(0.3,0.8) seconds in believing that reactions are usually faster then starting a completely new topic.
 
