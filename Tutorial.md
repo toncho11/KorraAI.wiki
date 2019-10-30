@@ -126,7 +126,7 @@ In the above example we encode Normal distribution between unrelated interaction
 
 Although the Normal distribution (as well as the Uniform) is continuous, but there are ways to sample (or rather generate) a discrete value from it. Another aspect is that the theory of probability distributions works only when we are using a rather large amount of samples. If we have a low amount of items and a low number of samples we might want to put an extra effort in order to achieve a desired cognitive effect. 
 
-## 6. Encode changes of behavior based on the user's responses or the time that has passed
+## 7. Encode changes of behavior based on the user's responses or the time that has passed
 
 The method UpdateModel() is called frequently. This method allows a bot designer to:
 
