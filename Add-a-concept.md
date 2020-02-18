@@ -24,4 +24,4 @@ Here are some of the properties of the facts:
 * A function that constructs a question
 * A linked probabilistic variable (only for uncertain facts)
 
-So we can set a question and define our responses in advance. Or we can supply a function that will check what other facts are available and synthesize a proper response. For example we can adjust the response depending of what we already know about the user: sex, age, is the user a fan of cars, etc. A function can also construct a question taking into account information that is currently available. The response of the user is kept as a single string variable.
+We can set a question and define our responses in advance. Or we can supply a function that will check what other facts are available and synthesize a proper response. For example we can adjust the response depending of what we already know about the user: sex, age, is the user a fan of cars, etc. A function can also construct a question taking into account information that is currently available. The response of the user is kept as a single string variable.
