@@ -2,11 +2,11 @@ KorraAI uses a simplified plug-in model where your work is compiled to a dll cal
 
 How to use the code:
 
-* clone/download the provided Visual Studio solution 2017 from Github
+* clone/download the provided Visual Studio solution 2017 from this Github repository
 * make modifications
 * compile the provided project with VS to produce the KorraAI.dll
 * download the [Demo Windows x64](https://alucard321.itch.io/companion)
 * extract all files and locate the KorraAI.dll file
-* replace the KorraAI.dll (from the zip file) with the one you just compiled
+* replace the KorraAI.dll (from the zip file of the demo) with the one you just modified and compiled in Visual Studio
 
-The demo app will load the KorraAI.dll you just compiled and used it to control the bot. Start the application using "Companion.exe".
+The demo app will load the KorraAI.dll you just generated and use it to control the bot. Start the application using "Companion.exe".
