@@ -3,7 +3,7 @@ KorraAI uses a simplified plug-in model where your work is compiled to a dll cal
 How to use the code:
 
 * clone/download the provided Visual Studio solution 2017 from this Github repository
-  * The project KorraAIShared requires 2 dependencies: These can be found in Unity 2017.4 installation. Usually located in: C:\Program Files\Unity\Hub\Editor\2017.4.23f1\Editor\Data\Managed\UnityEngine\. 
+  * The project KorraAIShared requires 2 dependencies: UnityEngine.dll and UnityEngine.CoreModule. These can be found in a Unity 2017.4.40 installation. Usually located in: C:\Program Files\Unity\Hub\Editor\2017.4.23f1\Editor\Data\Managed\UnityEngine\. 
 * make modifications
 * compile the provided project with VS to produce the KorraAI.dll
 * download the [Demo Windows x64](https://alucard321.itch.io/companion)
