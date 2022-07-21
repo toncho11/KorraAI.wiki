@@ -2,4 +2,4 @@ KorraAI can be downloaded form this page: https://drive.google.com/file/d/1ROPwz
 
 The virtual agent's name is Joi. Joi will: tell you jokes, play music, suggest TV series and movies, motivate you to do some sport, change outfits from time to time.
 
-Windows 64 bit is the official supported platform. A VR and Android versions exist, but they are not the latest versions. The currently supported language is English. The application does not currently support voice recognition. There are no ads, no private information collection.
+Windows 64 bit is the official supported platform. A VR and Android versions exist, but they are not the latest versions. The currently supported language is English. The application does not currently support voice recognition. There are no ads, no private information collection. You can move the camera using the mouse left and right buttons. Hold the mouse scroll and move the mouse forward/backward for zooming. ESC will stop music playback. If there is no music playback, ESC will exit the application. Please send me comments as this is work in progress. 
