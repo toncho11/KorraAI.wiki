@@ -6,7 +6,7 @@ How to use the code:
   * The project KorraAIShared requires 2 dependencies: UnityEngine.dll and UnityEngine.CoreModule. These can be found in a Unity 2017.4.40 installation. Usually located in: C:\Program Files\Unity\Hub\Editor\2017.4.23f1\Editor\Data\Managed\UnityEngine\. 
 * make modifications to the model(s) contained in the KorraAI project
 * compile the VS solution (both projects) to produce the KorraAI.dll
-* download the [Demo Windows x64](https://alucard321.itch.io/companion)
+* download the [Demo Windows x64](../../wiki/Demo)
 * extract all files and locate the KorraAI.dll file
 * replace the KorraAI.dll (from the zip file of the demo) with the one you just modified and compiled in Visual Studio
 
