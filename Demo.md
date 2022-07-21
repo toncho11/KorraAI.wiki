@@ -1,4 +1,4 @@
-KorraAI can be downloaded form this [page](https://drive.google.com/file/d/1ROPwzpXG5-Wz1GEbsVw2sZQGtcoxhOVh/view?usp=sharing)
+KorraAI can be downloaded form this [page](https://drive.google.com/file/d/1ROPwzpXG5-Wz1GEbsVw2sZQGtcoxhOVh/view?usp=sharing).
 
 The virtual agent's name is Joi. Joi will: tell you jokes, play music, suggest TV series and movies, motivate you to do some sport, change outfits from time to time.
 
